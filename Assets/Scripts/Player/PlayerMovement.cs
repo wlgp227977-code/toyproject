@@ -32,5 +32,10 @@ public class PlayerMovement : MonoBehaviour
         velocity.y = rb.linearVelocity.y;
 
         rb.linearVelocity = velocity;
+
+        Vector3 horizontalVelocity = rb.linearVelocity;
+        horizontalVelocity.y = 0f;
+
+        Debug.Log($"전진 입력: {moveInput.z:F2} | 달리기 입력: {isSprint} | 달리기 적용: {canSprint} | 실제 수평 속도: {horizontalVelocity.magnitude:F2}");
     }
 }
