@@ -3,8 +3,12 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
+    [SerializeField] private InputMode sprintMode = InputMode.Hold;
+
     private PlayerMovement movement;
     private PlayerLook playerLook;
+
+    private bool isSprint;
 
     private void Awake()
     {
@@ -18,11 +22,30 @@ public class PlayerController : MonoBehaviour
         float vertical = Input.GetAxisRaw("Vertical");
 
         Vector3 moveInput = new Vector3(horizontal, 0f, vertical);
-        movement.SetMoveInput(moveInput);
+
+        if(sprintMode == InputMode.Hold)
+        {
+            isSprint = Input.GetKey(KeyCode.LeftShift);
+        }
+        else if(sprintMode == InputMode.Toggle)
+        {
+            if(Input.GetKeyDown(KeyCode.LeftShift))
+            {
+                isSprint = !isSprint;
+            }
+        }
+
+        movement.SetMoveInput(moveInput, isSprint);
 
         float mouseX = Input.GetAxis("Mouse X");
         float mouseY = Input.GetAxis("Mouse Y");
 
         playerLook.SetLookInput(mouseX, mouseY);
+    }
+
+    public void SetSprintMode(InputMode mode)
+    {
+        sprintMode = mode;
+        isSprint = false;
     }
 }
