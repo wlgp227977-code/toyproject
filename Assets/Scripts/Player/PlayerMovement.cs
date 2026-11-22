@@ -25,7 +25,8 @@ public class PlayerMovement : MonoBehaviour
     {
         Vector3 direction = transform.TransformDirection(moveInput);
 
-        float speed = isSprint ? sprintSpeed : moveSpeed;
+        bool canSprint = isSprint && moveInput.z > 0f;
+        float speed = canSprint ? sprintSpeed : moveSpeed;
 
         Vector3 velocity = direction * speed;
         velocity.y = rb.linearVelocity.y;
