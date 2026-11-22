@@ -31,16 +31,16 @@ public class Enemy : MonoBehaviour, IDamageable
     private AudioSource enemyAudioSource;
     public static readonly int IdHasTarget = Animator.StringToHash("HasTarget");
     public static readonly int IdDie = Animator.StringToHash("Die");
-      
+
     public float startingHealth = 100f;
-    public float Health {get; private set;}
-    public bool IsDead {get; private set;}
+    public float Health { get; private set; }
+    public bool IsDead { get; private set; }
     public UnityEvent OnDead;
 
     public Status CurrentStatus
     {
         get => currentStatus;
-        set 
+        set
         {
             currentStatus = value;
             Debug.Log(currentStatus);
@@ -116,7 +116,10 @@ public class Enemy : MonoBehaviour, IDamageable
     }
     private void UpdateDie()
     {
-        Die();
+        if (Time.time >= deactiveTime)
+        {
+            gameObject.SetActive(false);
+        }
     }
     private void UpdateAttack()
     {
@@ -141,13 +144,13 @@ public class Enemy : MonoBehaviour, IDamageable
             return;
         }
 
-        if (target == null ||  Vector3.Distance(transform.position, target.position) > traceDistance)
+        if (target == null || Vector3.Distance(transform.position, target.position) > traceDistance)
         {
             target = null;
             CurrentStatus = Status.Idle;
             return;
         }
-        agent.SetDestination(target.position); 
+        agent.SetDestination(target.position);
     }
     private void UpdateIdle()
     {
@@ -197,7 +200,7 @@ public class Enemy : MonoBehaviour, IDamageable
             Die();
         }
 
-        enemyAudioSource.PlayOneShot(hitClip);        
+        enemyAudioSource.PlayOneShot(hitClip);
     }
 
 }
