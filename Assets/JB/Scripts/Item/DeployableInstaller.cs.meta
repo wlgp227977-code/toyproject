@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: d3a49d81efd416040a4ac66833f06b57
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - barricadePrefab: {fileID: 2050131535635886058, guid: 076554dd88eabf84eae26cc33be87c0e, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

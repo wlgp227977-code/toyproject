@@ -104,6 +104,7 @@ GameObject:
   - component: {fileID: 7418221673878819132}
   - component: {fileID: 2752922525992546960}
   - component: {fileID: 6340003436913718074}
+  - component: {fileID: 9214732323132383078}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -190,6 +191,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 407d60c86a8c4fd4aac238aa4a14f997, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  sprintMode: 0
 --- !u!114 &2752922525992546960
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -203,6 +205,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   moveSpeed: 5
+  sprintSpeed: 8
 --- !u!114 &6340003436913718074
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216,6 +219,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLook
   mouseSensitivity: 2
+--- !u!114 &9214732323132383078
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2447481869065518984}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3a49d81efd416040a4ac66833f06b57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DeployableInstaller
+  barricadePrefab: {fileID: 0}
+  installDistance: 2
+  retrieveDistance: 2
 --- !u!1 &9154793258942748405
 GameObject:
   m_ObjectHideFlags: 0

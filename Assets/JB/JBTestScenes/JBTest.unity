@@ -127,6 +127,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 560617426473463387, guid: 8c7bd7e6ce5fadc4d812f27cf1271338, type: 3}
+      propertyPath: m_Constraints
+      value: 112
+      objectReference: {fileID: 0}
     - target: {fileID: 2447481869065518984, guid: 8c7bd7e6ce5fadc4d812f27cf1271338, type: 3}
       propertyPath: m_Name
       value: Player
@@ -171,6 +175,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9214732323132383078, guid: 8c7bd7e6ce5fadc4d812f27cf1271338, type: 3}
+      propertyPath: barricadePrefab
+      value: 
+      objectReference: {fileID: 5642958679359075828, guid: fab6f88ce931124468876c00da4ee113, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
