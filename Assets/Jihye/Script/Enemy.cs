@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Events;
 
-public class Enemy : MonoBehaviour, IDamageable
+public class Enemy : MonoBehaviour, IDamageable, IVisibleTarget
 {
     public enum Status
     {
@@ -11,9 +11,10 @@ public class Enemy : MonoBehaviour, IDamageable
         Attack,
         Die
     }
-
-    public Transform target;
-    public LayerMask targetLayer;
+    public Transform TargetTransform => transform;
+    public Transform target;   
+    private VisionSensor visionSensor;
+    public EnemyData enemyData;
 
     public float traceDistance = 10f;
     public float attackDistance = 1f;
@@ -73,12 +74,22 @@ public class Enemy : MonoBehaviour, IDamageable
         agent = GetComponent<NavMeshAgent>();
         enemyAnimator = GetComponent<Animator>();
         enemyAudioSource = GetComponent<AudioSource>();
+        visionSensor = GetComponent<VisionSensor>();
+    }
+    private void Start()
+    {
+        Setup(enemyData);
+    }
+    public void Setup(EnemyData data)
+    {
+        startingHealth = data.maxHealth;
+        damage = data.damage;
+        agent.speed = data.moveSpeed;
     }
 
     public void OnEnable()
     {
-        IsDead = false;
-        Health = startingHealth;
+        IsDead = false;        
         agent.enabled = true;
 
         if (NavMesh.SamplePosition(transform.position, out NavMeshHit hit, 10f, NavMesh.AllAreas))
@@ -154,32 +165,14 @@ public class Enemy : MonoBehaviour, IDamageable
     }
     private void UpdateIdle()
     {
-        if (target != null && Vector3.Distance(transform.position, target.position) < traceDistance)
+        target = visionSensor.DetectTarget();
+
+        if (target != null)
         {
             CurrentStatus = Status.Trace;
-            return;
         }
-        target = FindTarget(traceDistance);
     }
-
-    private Transform FindTarget(float radius)
-    {
-        Collider[] colliders = Physics.OverlapSphere(transform.position, radius, targetLayer);
-
-        Transform closet = null;
-        float closetDistance = float.MaxValue;
-
-        for (int i = 0; i < colliders.Length; i++)
-        {
-            float distance = Vector3.Distance(transform.position, colliders[i].transform.position);
-            if (distance < closetDistance)
-            {
-                closetDistance = distance;
-                closet = colliders[i].transform;
-            }
-        }
-        return closet;
-    }
+    
     public void Die()
     {
         IsDead = true;
