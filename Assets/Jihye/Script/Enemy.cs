@@ -16,7 +16,7 @@ public class Enemy : MonoBehaviour, IDamageable, IVisibleTarget
     private VisionSensor visionSensor;
     public EnemyData enemyData;
 
-    public float traceDistance = 10f;
+    public float traceDistance = 100f;
     public float attackDistance = 1f;
     public float damage = 10f;
     private float lastAttackTime;
@@ -44,7 +44,7 @@ public class Enemy : MonoBehaviour, IDamageable, IVisibleTarget
         set
         {
             currentStatus = value;
-            Debug.Log(currentStatus);
+            
             switch (currentStatus)
             {
                 case Status.Idle:
