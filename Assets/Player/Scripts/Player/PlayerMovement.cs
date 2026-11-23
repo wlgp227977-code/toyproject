@@ -1,10 +1,13 @@
+
 using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private float sprintSpeed = 8f;
-
+    public float WalkSpeed => moveSpeed;
+    public float SprintSpeed => sprintSpeed;
+    public bool IsSprinting { get; private set; }
     private Rigidbody rb;
     private Vector3 moveInput;
     private bool isSprint;
@@ -25,8 +28,9 @@ public class PlayerMovement : MonoBehaviour
         Vector3 direction = transform.TransformDirection(moveInput);
 
         bool canSprint = isSprint && moveInput.z > 0f;
+        IsSprinting = canSprint;
         float speed = canSprint ? sprintSpeed : moveSpeed;
-
+        
         Vector3 velocity = direction * speed;
         velocity.y = rb.linearVelocity.y;
 
