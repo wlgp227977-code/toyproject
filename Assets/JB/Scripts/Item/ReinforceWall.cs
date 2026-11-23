@@ -10,18 +10,23 @@ public class ReinforceWall : InstallableItem
 
     [Header("Health")]
     [SerializeField] private int maxHp = 30;
+
     private int currentHp;
 
     private Transform skin;
     private BoxCollider boxCollider;
     private NavMeshObstacle navMeshObstacle;
 
-    public Vector3 Size => new Vector3(width, height, thickness);
+    public Vector3 Size => new Vector3(
+        Mathf.Max(0.1f, width),
+        Mathf.Max(0.1f, height),
+        Mathf.Max(0.1f, thickness)
+    );
 
     private void Awake()
     {
         skin = transform.Find("Skin");
-        boxCollider = GetComponentInChildren<BoxCollider>();
+        boxCollider = GetComponentInChildren<BoxCollider>(true);
         navMeshObstacle = GetComponent<NavMeshObstacle>();
 
         ApplySize();
@@ -42,7 +47,7 @@ public class ReinforceWall : InstallableItem
 
         if(boxCollider == null)
         {
-            boxCollider = GetComponentInChildren<BoxCollider>();
+            boxCollider = GetComponentInChildren<BoxCollider>(true);
         }
 
         if(navMeshObstacle == null)
@@ -56,23 +61,17 @@ public class ReinforceWall : InstallableItem
             return;
         }
 
-        Vector3 size = Size;
-        size.x = Mathf.Max(0.1f, size.x);
-        size.y = Mathf.Max(0.1f, size.y);
-        size.z = Mathf.Max(0.1f, size.z);
-
-        Vector3 center = new Vector3(0f, size.y * 0.5f, 0f);
-
-        skin.localPosition = center;
-        skin.localScale = size;
+        skin.localPosition = Vector3.zero;
+        skin.localRotation = Quaternion.identity;
+        skin.localScale = Size;
 
         boxCollider.center = Vector3.zero;
         boxCollider.size = Vector3.one;
         boxCollider.isTrigger = false;
 
         navMeshObstacle.shape = NavMeshObstacleShape.Box;
-        navMeshObstacle.center = center;
-        navMeshObstacle.size = size;
+        navMeshObstacle.center = Vector3.zero;
+        navMeshObstacle.size = Size;
         navMeshObstacle.carving = true;
     }
 
