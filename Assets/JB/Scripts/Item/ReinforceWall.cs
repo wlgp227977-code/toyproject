@@ -3,12 +3,13 @@ using UnityEngine.AI;
 
 public class ReinforceWall : InstallableItem
 {
-    [Header("Wall Size")]
+    [Header("강화벽 크기")]
     [SerializeField] private float width = 2f;
     [SerializeField] private float height = 2f;
     [SerializeField] private float thickness = 0.2f;
+    private Vector3 currentGravity = Physics.gravity;
 
-    [Header("Health")]
+    [Header("강화벽 체력")]
     [SerializeField] private int maxHp = 30;
 
     private int currentHp;

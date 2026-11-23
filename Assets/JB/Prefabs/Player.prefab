@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1648450143737916935}
   - component: {fileID: 372454533229383601}
   - component: {fileID: 2391161511731371533}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Skin
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -104,8 +104,8 @@ GameObject:
   - component: {fileID: 7418221673878819132}
   - component: {fileID: 2752922525992546960}
   - component: {fileID: 6340003436913718074}
-  - component: {fileID: 9214732323132383078}
-  m_Layer: 0
+  - component: {fileID: 9088298089243877560}
+  m_Layer: 3
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -127,6 +127,7 @@ Transform:
   m_Children:
   - {fileID: 5267662248146149981}
   - {fileID: 1648450143737916935}
+  - {fileID: 3455431316553131743}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &560617426473463387
@@ -154,7 +155,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 1
-  m_Constraints: 80
+  m_Constraints: 112
   m_CollisionDetection: 0
 --- !u!136 &8527863578017640282
 CapsuleCollider:
@@ -219,7 +220,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLook
   mouseSensitivity: 2
---- !u!114 &9214732323132383078
+--- !u!114 &9088298089243877560
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -228,12 +229,53 @@ MonoBehaviour:
   m_GameObject: {fileID: 2447481869065518984}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d3a49d81efd416040a4ac66833f06b57, type: 3}
+  m_Script: {fileID: 11500000, guid: 624d112cb4ce79f4aa93babf4ea5e30d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DeployableInstaller
-  barricadePrefab: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::UsingItems
+  grenadeKey: 103
+  installKey: 99
+  retrieveKey: 118
+  wallPrefab: {fileID: 5642958679359075828, guid: fab6f88ce931124468876c00da4ee113, type: 3}
   installDistance: 2
   retrieveDistance: 2
+  groundLayers:
+    serializedVersion: 2
+    m_Bits: 1
+  grenadePrefab: {fileID: 7389569735906034582, guid: 49ce3d8d3da534b4d8a7e1a59f1c9b20, type: 3}
+  grenadeSpawnPoint: {fileID: 3455431316553131743}
+  throwSpeed: 8
+  throwAngle: 30
+--- !u!1 &3725468098646328065
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3455431316553131743}
+  m_Layer: 3
+  m_Name: hand
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3455431316553131743
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3725468098646328065}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.71, y: 1.15, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8230187521933754315}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &9154793258942748405
 GameObject:
   m_ObjectHideFlags: 0
@@ -246,7 +288,7 @@ GameObject:
   - component: {fileID: 6067056164165954786}
   - component: {fileID: 6017686984888229898}
   - component: {fileID: 4551148447198561757}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Main Camera
   m_TagString: MainCamera
   m_Icon: {fileID: 0}

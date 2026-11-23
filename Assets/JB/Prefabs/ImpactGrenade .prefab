@@ -10,7 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 7964038720741496714}
   - component: {fileID: 8178440620187956347}
-  m_Layer: 0
+  - component: {fileID: 7389569735906034582}
+  m_Layer: 6
   m_Name: 'ImpactGrenade '
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -60,6 +61,20 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &7389569735906034582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4808599035146817378}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff5f96a54cc03834e9ad3543bb7abdd3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ImpactGrenade
+  damage: 30
+  explosionRadius: 3
 --- !u!1 &8012298977273975187
 GameObject:
   m_ObjectHideFlags: 0
@@ -72,7 +87,7 @@ GameObject:
   - component: {fileID: 3276186723422957251}
   - component: {fileID: 2823538022379972487}
   - component: {fileID: 3924646464512121553}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Skin
   m_TagString: Untagged
   m_Icon: {fileID: 0}

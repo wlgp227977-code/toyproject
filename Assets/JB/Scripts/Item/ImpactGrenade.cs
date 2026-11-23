@@ -3,34 +3,54 @@ using UnityEngine;
 
 public class ImpactGrenade : MonoBehaviour
 {
-    [Header("Explosion")]
+    private const float LifeTime = 5f;
+
+    [Header("폭발")]
     [SerializeField] private int damage = 30;
     [SerializeField] private float explosionRadius = 3f;
-
-    private const float LifeTime = 5f;
 
     private Rigidbody rb;
     private bool isThrown;
 
+    private HashSet<ReinforceWall> damagedWalls = new HashSet<ReinforceWall>();
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
+
+        rb.isKinematic = false;
+        rb.useGravity = true;
     }
 
-    public void Throw(Vector3 position, Vector3 direction, float force)
+    public void Throw(Vector3 position, Vector3 direction, float speed, float angle)
     {
         CancelInvoke();
 
         transform.position = position;
         transform.rotation = Quaternion.identity;
 
-        isThrown = true;
-        gameObject.SetActive(true);
-
         rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
 
-        rb.AddForce(direction.normalized * force, ForceMode.Impulse);
+        float radians = angle * Mathf.Deg2Rad;
+
+        Vector3 horizontal = Vector3.ProjectOnPlane(direction, Vector3.up);
+
+        if(horizontal.sqrMagnitude < 0.0001f)
+        {
+            horizontal = Vector3.forward;
+        }
+
+        horizontal.Normalize();
+
+        Vector3 velocity =
+            horizontal * speed * Mathf.Cos(radians)
+            + Vector3.up * speed * Mathf.Sin(radians);
+
+        isThrown = true;
+        gameObject.SetActive(true);
+
+        rb.AddForce(velocity, ForceMode.VelocityChange);
 
         Invoke(nameof(Deactivate), LifeTime);
     }
@@ -47,6 +67,11 @@ public class ImpactGrenade : MonoBehaviour
 
     private void Explode()
     {
+        if(!isThrown)
+        {
+            return;
+        }
+
         isThrown = false;
 
         Collider[] hits = Physics.OverlapSphere(
@@ -56,7 +81,7 @@ public class ImpactGrenade : MonoBehaviour
             QueryTriggerInteraction.Collide
         );
 
-        HashSet<ReinforceWall> damagedWalls = new HashSet<ReinforceWall>();
+        damagedWalls.Clear();
 
         foreach(Collider hit in hits)
         {
