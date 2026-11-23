@@ -3,31 +3,31 @@ using UnityEngine;
 public class DeployableInstaller : MonoBehaviour
 {
     private const int MaxCount = 5;
+    private const float CheckMargin = 0.02f;
+    private const float RayHeight = 2f;
+    private const float RayDistance = 5f;
 
     [Header("Prefab")]
-    [SerializeField] private InstallableItem barricadePrefab;
+    [SerializeField] private ReinforceWall wallPrefab;
 
     [Header("Install")]
     [SerializeField] private float installDistance = 2f;
-    private float installHeight = 0.5f;
-    private Vector3 checkOffset = new Vector3(0f, 0.02f, 0f);
-    private Vector3 checkHalfExtents = new Vector3(0.5f, 0.48f, 0.5f);
-    private LayerMask blockingLayers = Physics.AllLayers;
+    [SerializeField] private LayerMask groundLayers;
 
     [Header("Retrieve")]
     [SerializeField] private float retrieveDistance = 2f;
 
     private Camera playerCamera;
-    private InstallableItem[] barricades = new InstallableItem[MaxCount];
+    private ReinforceWall[] walls = new ReinforceWall[MaxCount];
     private Collider[] overlapResults = new Collider[32];
 
     private void Awake()
     {
         playerCamera = GetComponentInChildren<Camera>(true);
 
-        if(barricadePrefab == null || playerCamera == null)
+        if(wallPrefab == null || playerCamera == null)
         {
-            Debug.LogError("Barricade Prefab 또는 Camera가 없음");
+            Debug.LogError("ReinforceWall Prefab 또는 Camera가 없습니다.");
             enabled = false;
             return;
         }
@@ -35,7 +35,7 @@ public class DeployableInstaller : MonoBehaviour
         CreatePool();
     }
 
-    private void Update()//임시 테스트
+    private void Update()
     {
         if(Input.GetKeyDown(KeyCode.Alpha1))
         {
@@ -52,64 +52,95 @@ public class DeployableInstaller : MonoBehaviour
     {
         for(int i = 0; i < MaxCount; i++)
         {
-            barricades[i] = Instantiate(barricadePrefab);
-            barricades[i].Retrieve();
+            walls[i] = Instantiate(wallPrefab);
+            walls[i].Retrieve();
         }
     }
 
     private void Install()
     {
-        InstallableItem barricade = GetAvailableBarricade();
+        ReinforceWall wall = GetAvailableWall();
 
-        if(barricade == null)
+        if(wall == null)
         {
-            Debug.Log("최대 설치 개수에 도달");
+            Debug.Log("최대 설치 개수에 도달했습니다.");
             return;
         }
 
-        Vector3 position = GetInstallPosition();
-        Quaternion rotation = transform.rotation;
-
-        if(IsBlocked(position, rotation))
+        if(!TryGetInstallPosition(out Vector3 position, out Collider ground))
         {
-            Debug.Log("설치 할 수 없음");
+            Debug.Log("설치 할 수 없습니다. 바닥이 없습니다.");
             return;
         }
 
-        barricade.Install(position, rotation);
-    }
+        Quaternion rotation = Quaternion.Euler(
+            0f, transform.eulerAngles.y, 0f
+        );
 
-    private Vector3 GetInstallPosition()
-    {
-        Vector3 position =
-            transform.position + transform.forward * installDistance;
-
-        position.y += installHeight;
-
-        return position;
-    }
-
-    private InstallableItem GetAvailableBarricade()
-    {
-        foreach(InstallableItem barricade in barricades)
+        if(IsBlocked(position, rotation, wall.Size, ground))
         {
-            if(!barricade.IsInstalled)
+            Debug.Log("설치 할 수 없습니다.");
+            return;
+        }
+
+        wall.Install(position, rotation);
+    }
+
+    private ReinforceWall GetAvailableWall()
+    {
+        foreach(ReinforceWall wall in walls)
+        {
+            if(!wall.IsInstalled)
             {
-                return barricade;
+                return wall;
             }
         }
 
         return null;
     }
 
-    private bool IsBlocked(Vector3 position, Quaternion rotation)
+    private bool TryGetInstallPosition(
+        out Vector3 position,
+        out Collider ground)
     {
+        Vector3 target =
+            transform.position + transform.forward * installDistance;
+
+        Vector3 rayStart = target + Vector3.up * RayHeight;
+
+        if(Physics.Raycast(
+            rayStart,
+            Vector3.down,
+            out RaycastHit hit,
+            RayDistance,
+            groundLayers,
+            QueryTriggerInteraction.Ignore))
+        {
+            position = hit.point + Vector3.up * (wallPrefab.Size.y * 0.5f);
+            ground = hit.collider;
+            return true;
+        }
+
+        position = Vector3.zero;
+        ground = null;
+        return false;
+    }
+
+    private bool IsBlocked(
+        Vector3 position,
+        Quaternion rotation,
+        Vector3 size,
+        Collider ground)
+    {
+        Vector3 halfExtents = size * 0.5f;
+        halfExtents.y = Mathf.Max(0.01f, halfExtents.y - CheckMargin);
+
         int count = Physics.OverlapBoxNonAlloc(
-            position + checkOffset,
-            checkHalfExtents,
+            position + Vector3.up * CheckMargin,
+            halfExtents,
             overlapResults,
             rotation,
-            blockingLayers,
+            Physics.AllLayers,
             QueryTriggerInteraction.Ignore
         );
 
@@ -122,7 +153,12 @@ public class DeployableInstaller : MonoBehaviour
         {
             Collider hit = overlapResults[i];
 
-            if(hit == null || hit.transform.IsChildOf(transform))
+            if(hit == null || hit == ground)
+            {
+                continue;
+            }
+
+            if(hit.transform.IsChildOf(transform))
             {
                 continue;
             }
@@ -135,28 +171,23 @@ public class DeployableInstaller : MonoBehaviour
 
     private void Retrieve()
     {
-        InstallableItem barricade = GetTargetBarricade();
+        ReinforceWall wall = GetTargetWall();
 
-        if(barricade == null || !IsMyBarricade(barricade))
+        if(wall == null || !IsMyWall(wall))
         {
             return;
         }
 
-        float distance = Vector3.Distance(
-            transform.position,
-            barricade.transform.position
-        );
-
-        if(distance > retrieveDistance)
+        if(Vector3.Distance(transform.position, wall.transform.position)
+            > retrieveDistance)
         {
-            Debug.Log("회수 거리를 벗어났음");
             return;
         }
 
-        barricade.Retrieve();
+        wall.Retrieve();
     }
 
-    private InstallableItem GetTargetBarricade()
+    private ReinforceWall GetTargetWall()
     {
         Ray ray = playerCamera.ViewportPointToRay(
             new Vector3(0.5f, 0.5f, 0f)
@@ -172,14 +203,14 @@ public class DeployableInstaller : MonoBehaviour
             return null;
         }
 
-        return hit.collider.GetComponentInParent<InstallableItem>();
+        return hit.collider.GetComponentInParent<ReinforceWall>();
     }
 
-    private bool IsMyBarricade(InstallableItem target)
+    private bool IsMyWall(ReinforceWall target)
     {
-        foreach(InstallableItem barricade in barricades)
+        foreach(ReinforceWall wall in walls)
         {
-            if(barricade == target)
+            if(wall == target)
             {
                 return true;
             }
