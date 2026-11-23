@@ -1,5 +1,4 @@
-Key,ko,en,ja
-ITEM_WALL_NAME,강화벽,Reinforced Wall,強化壁
+Key,ko,en,jaITEM_WALL_NAME,강화벽,Reinforced Wall,強化壁
 ITEM_WALL_DESC,설치하여 좀비의 이동 경로를 차단합니다.,Blocks zombie movement when installed.,設置するとゾンビの移動経路を遮断します。
 ITEM_GRENADE_NAME,충격 수류탄,Impact Grenade,衝撃手榴弾
 ITEM_GRENADE_DESC,충돌 시 폭발하여 범위 내 대상에게 피해를 줍니다.,Explodes on impact and damages targets within range.,衝突すると爆発し範囲内の対象にダメージを与えます。
