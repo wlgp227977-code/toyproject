@@ -12,7 +12,7 @@ public class UsingItems : MonoBehaviour
 
     [Header("키 설정 (임시)")]
     [SerializeField] private KeyCode grenadeKey = KeyCode.G;
-    [SerializeField] private KeyCode installKey = KeyCode.C;
+    [SerializeField] private KeyCode installKey = KeyCode.T;
     [SerializeField] private KeyCode retrieveKey = KeyCode.V;
 
     [Header("강화벽")]
