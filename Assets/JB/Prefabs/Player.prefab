@@ -189,7 +189,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 2447481869065518984}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 407d60c86a8c4fd4aac238aa4a14f997, type: 3}
+  m_Script: {fileID: 11500000, guid: 3ec993bed9d4dd64bb761765fa97c574, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   sprintMode: 0
@@ -202,7 +202,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 2447481869065518984}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 903275d9099a2f34ca2c83dc231200b9, type: 3}
+  m_Script: {fileID: 11500000, guid: 80f68269a2e56504992ea08715a9a916, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   moveSpeed: 5
@@ -232,6 +232,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 624d112cb4ce79f4aa93babf4ea5e30d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UsingItems
+  checkpointMarine: {fileID: 0}
   grenadeKey: 103
   installKey: 99
   retrieveKey: 118
