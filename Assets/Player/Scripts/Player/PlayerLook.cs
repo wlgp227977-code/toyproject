@@ -1,12 +1,15 @@
+
 using UnityEngine;
 
 public class PlayerLook : MonoBehaviour
 {
+    
     private const float MaxPitch = 85f;
 
     [SerializeField, Min(0f)] private float mouseSensitivity = 2f;
 
     private Rigidbody rb;
+    [SerializeField] private Transform lookPivot;
     private Transform cameraTransform;
 
     private float pitch;
@@ -17,10 +20,16 @@ public class PlayerLook : MonoBehaviour
         rb = GetComponent<Rigidbody>();
 
         Camera playerCamera = GetComponentInChildren<Camera>(true);
+        cameraTransform = lookPivot;
 
-        if(playerCamera != null && playerCamera.transform != transform)
+        if (cameraTransform == null && playerCamera != null &&
+            playerCamera.transform != transform)
         {
             cameraTransform = playerCamera.transform;
+        }
+
+        if (cameraTransform != null)
+        {
             pitch = Mathf.DeltaAngle(0f, cameraTransform.localEulerAngles.x);
         }
     }
