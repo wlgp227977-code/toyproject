@@ -6,7 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/CheckpointDemo/CheckpointRelay.unity
-    guid: 9dcf257aef795c40b77d2501f5a1eb59
+    path: Assets/JB/JBTestScenes/CheckpointRelay 1.unity
+    guid: 46d7dde12de34134da105f5e236449f4
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
