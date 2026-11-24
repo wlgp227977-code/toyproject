@@ -39,6 +39,7 @@ Transform:
   m_Children:
   - {fileID: 201}
   - {fileID: 601}
+  - {fileID: 344795007291823257}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &110
@@ -194,7 +195,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 624d112cb4ce79f4aa93babf4ea5e30d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UsingItems
-  grenadeKey: 103
+  checkpointMarine: {fileID: 115}
+  grenadeKey: 0
   installKey: 116
   retrieveKey: 118
   wallPrefab: {fileID: 5642958679359075828, guid: fab6f88ce931124468876c00da4ee113, type: 3}
@@ -204,7 +206,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   grenadePrefab: {fileID: 7389569735906034582, guid: 49ce3d8d3da534b4d8a7e1a59f1c9b20, type: 3}
-  grenadeSpawnPoint: {fileID: 101}
+  grenadeSpawnPoint: {fileID: 344795007291823257}
   throwSpeed: 8
   throwAngle: 30
 --- !u!1 &200
@@ -2176,3 +2178,34 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &7734149859934389942
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 344795007291823257}
+  m_Layer: 3
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &344795007291823257
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7734149859934389942}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.335, y: 1.388, z: 0.363}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 101}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
