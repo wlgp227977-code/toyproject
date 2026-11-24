@@ -278,6 +278,6 @@ namespace ZeroCola.Checkpoint
             Health=Mathf.Max(0,Health-amount); HurtUntil=Time.time+0.22f;
             if (Health<=0) mission.End(false);
         }
-        private void Say(string text) { Notice=text; NoticeUntil=Time.time+1.4f; }
+        public void Say(string text) { Notice=text; NoticeUntil=Time.time+1.4f; }
     }
 }
