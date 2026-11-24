@@ -1,0 +1,10 @@
+Id,String
+ITEM_WALL_NAME,Reinforced Wall
+ITEM_WALL_DESC,Blocks zombie movement when installed.
+ITEM_GRENADE_NAME,Impact Grenade
+ITEM_GRENADE_DESC,Explodes on impact and damages targets within range.
+UI_LOADOUT_TITLE,Loadout Selection
+UI_EQUIP,Equip
+UI_UNEQUIP,Unequip
+UI_START,Start Game
+  

@@ -1,0 +1,10 @@
+Id,String
+ITEM_WALL_NAME,強化壁
+ITEM_WALL_DESC,設置するとゾンビの移動経路を遮断します。
+ITEM_GRENADE_NAME,衝撃手榴弾
+ITEM_GRENADE_DESC,衝突すると爆発し範囲内の対象にダメージを与えます。
+UI_LOADOUT_TITLE,装備選択
+UI_EQUIP,装備
+UI_UNEQUIP,装備解除
+UI_START,ゲーム開始
+  

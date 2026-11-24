@@ -53,7 +53,7 @@ namespace ZeroCola.Checkpoint
             {
                 Text(new Rect(x+36,y+175,610,31),"구역을 떠나면 진행이 멈춥니다. 적을 정리한 뒤 청록색 시작점으로 복귀하세요.",16,Color.white);
                 Text(new Rect(x+36,y+222,620,25),"WASD 이동   Shift+W 질주   Q/E 기울이기   C 앉기",16,Color.white);
-                Text(new Rect(x+36,y+249,620,25),"좌클릭 사격   우클릭 정조준   R 재장전   G 충격탄   H 치료 키트",16,Color.white);
+                Text(new Rect(x+36,y+249,620,60),"좌클릭 사격   우클릭 정조준   R 재장전   G 충격탄  \nH 치료 키트 T 강화벽 설치 V 강화벽 해제",16,Color.white);
             }
             if (!error && GUI.Button(new Rect(x+36,y+299,290,43),GUIContent.none))
                 run.Deploy();

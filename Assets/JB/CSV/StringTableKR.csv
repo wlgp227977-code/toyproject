@@ -1,0 +1,9 @@
+Id,String
+ITEM_WALL_NAME,강화벽
+ITEM_WALL_DESC,설치하여 좀비의 이동 경로를 차단합니다.
+ITEM_GRENADE_NAME,충격 수류탄
+ITEM_GRENADE_DESC,충돌 시 폭발하여 범위 내 대상에게 피해를 줍니다.
+UI_LOADOUT_TITLE,장비 선택
+UI_EQUIP,장착
+UI_UNEQUIP,장착 해제
+UI_START,게임 시작
