@@ -166,6 +166,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &449323892 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2447481869065518984, guid: 8c7bd7e6ce5fadc4d812f27cf1271338, type: 3}
+  m_PrefabInstance: {fileID: 1583508305}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &449323900
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 449323892}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30f9dcb15459ce346a9957bf901583dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerLook
+  mouseSensitivity: 2
+  lookPivot: {fileID: 0}
 --- !u!1 &514009878
 GameObject:
   m_ObjectHideFlags: 0
@@ -262,11 +281,39 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 7642828500109930345, guid: 913506a26852ce24eae2a317f9a63da8, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4764103779692169082, guid: 913506a26852ce24eae2a317f9a63da8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 937261287}
   m_SourcePrefab: {fileID: 100100000, guid: 913506a26852ce24eae2a317f9a63da8, type: 3}
+--- !u!1 &812296305 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 40507109476404807, guid: 913506a26852ce24eae2a317f9a63da8, type: 3}
+  m_PrefabInstance: {fileID: 707158747}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &937261281 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4764103779692169082, guid: 913506a26852ce24eae2a317f9a63da8, type: 3}
+  m_PrefabInstance: {fileID: 707158747}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &937261287
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 937261281}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 064499953f8b5ea4793d0aad527159ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectZima.PolygonModularTurretsPack.Gun_T
+  muzzleObject: {fileID: 812296305}
+  burstFireCount: 1
 --- !u!1001 &1583508305
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -322,7 +369,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2447481869065518984, guid: 8c7bd7e6ce5fadc4d812f27cf1271338, type: 3}
+      insertIndex: 5
+      addedObject: {fileID: 449323900}
   m_SourcePrefab: {fileID: 100100000, guid: 8c7bd7e6ce5fadc4d812f27cf1271338, type: 3}
 --- !u!1 &1713704932
 GameObject:
