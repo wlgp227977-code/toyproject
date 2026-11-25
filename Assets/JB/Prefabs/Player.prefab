@@ -220,7 +220,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLook
   mouseSensitivity: 2
-  lookPivot: {fileID: 0}
+  lookPivot: {fileID: 5267662248146149981}
 --- !u!114 &9088298089243877560
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -237,6 +237,7 @@ MonoBehaviour:
   grenadeKey: 103
   installKey: 99
   retrieveKey: 118
+  spikeTrapKey: 52
   wallPrefab: {fileID: 5642958679359075828, guid: fab6f88ce931124468876c00da4ee113, type: 3}
   installDistance: 2
   retrieveDistance: 2
@@ -247,6 +248,9 @@ MonoBehaviour:
   grenadeSpawnPoint: {fileID: 3455431316553131743}
   throwSpeed: 8
   throwAngle: 30
+  spikeTrapPrefab: {fileID: 5224364671548362981, guid: 71fd9faef859e7e4ca89090a4b06fb01, type: 3}
+  spikeThrowSpeed: 8
+  spikeThrowAngle: 30
 --- !u!1 &3725468098646328065
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,18 +1,17 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-public class ReinforceWall : InstallableItem
+public class ReinforceWall : InstallableItem, IDamageable
 {
     [Header("강화벽 크기")]
     [SerializeField] private float width = 2f;
     [SerializeField] private float height = 2f;
     [SerializeField] private float thickness = 0.2f;
-    private Vector3 currentGravity = Physics.gravity;
 
     [Header("강화벽 체력")]
-    [SerializeField] private int maxHp = 30;
+    [SerializeField] private float maxHp = 30f;
 
-    private int currentHp;
+    private float currentHp;
 
     private Transform skin;
     private BoxCollider boxCollider;
@@ -58,7 +57,7 @@ public class ReinforceWall : InstallableItem
 
         if(skin == null || boxCollider == null || navMeshObstacle == null)
         {
-            Debug.LogWarning("ReinforceWall 컴포넌트를 확인해주세요.");
+            Debug.LogWarning("ReinforceWall 컴포넌트를 확인바람");
             return;
         }
 
@@ -76,16 +75,19 @@ public class ReinforceWall : InstallableItem
         navMeshObstacle.carving = true;
     }
 
-    public void TakeDamage(int damage)
+    public void OnDamage(
+        float damage,
+        Vector3 hitPoint,
+        Vector3 hitNormal)
     {
-        if(damage <= 0 || !IsInstalled)
+        if(damage <= 0f || !IsInstalled)
         {
             return;
         }
 
-        currentHp = Mathf.Max(0, currentHp - damage);
+        currentHp = Mathf.Max(0f, currentHp - damage);
 
-        if(currentHp == 0)
+        if(currentHp <= 0f)
         {
             Retrieve();
         }

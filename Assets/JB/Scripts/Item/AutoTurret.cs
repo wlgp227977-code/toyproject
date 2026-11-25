@@ -2,13 +2,6 @@ using UnityEngine;
 
 public class AutoTurret : InstallableItem
 {
-    private enum TurretState
-    {
-        Scanning,
-        Tracking,
-        Attacking
-    }
-
     [Header("포탑")]
     [SerializeField] private Transform rotatingPart;
     [SerializeField] private Transform muzzlePoint;
@@ -29,7 +22,6 @@ public class AutoTurret : InstallableItem
     [SerializeField] private float attackAngle = 5f;
     [SerializeField] private float lineDuration = 0.05f;
 
-    private TurretState state = TurretState.Scanning;
     private Enemy target;
 
     private float scanTime;
@@ -52,7 +44,6 @@ public class AutoTurret : InstallableItem
 
     private void OnEnable()
     {
-        state = TurretState.Scanning;
         target = null;
         scanTime = 0f;
         nextSearchTime = 0f;
@@ -85,17 +76,16 @@ public class AutoTurret : InstallableItem
             bulletLine.enabled = false;
         }
 
-        // 0.2초마다 적 탐색
+        // 일정 간격으로 적 탐색
         if(Time.time >= nextSearchTime)
         {
             FindTarget();
             nextSearchTime = Time.time + 0.2f;
         }
 
-        // 적이 없으면 감시 회전
+        // 적이 없으면 좌우 감시 회전
         if(target == null)
         {
-            state = TurretState.Scanning;
             Scan();
             return;
         }
@@ -119,18 +109,12 @@ public class AutoTurret : InstallableItem
             trackingSpeed * Time.deltaTime
         );
 
-        state = TurretState.Tracking;
-
-        // 조준이 맞으면 공격
-        if(Quaternion.Angle(rotatingPart.rotation, rotation) <= attackAngle)
+        // 조준이 완료되면 공격
+        if(Quaternion.Angle(rotatingPart.rotation, rotation) <= attackAngle
+            && Time.time >= nextFireTime)
         {
-            state = TurretState.Attacking;
-
-            if(Time.time >= nextFireTime)
-            {
-                Fire();
-                nextFireTime = Time.time + fireInterval;
-            }
+            Fire();
+            nextFireTime = Time.time + fireInterval;
         }
     }
 
@@ -143,7 +127,8 @@ public class AutoTurret : InstallableItem
             scanAngle * 2f
         ) - scanAngle;
 
-        Quaternion rotation = transform.rotation * Quaternion.Euler(0f, angle, 0f);
+        Quaternion rotation = transform.rotation
+            * Quaternion.Euler(0f, angle, 0f);
 
         rotatingPart.rotation = Quaternion.RotateTowards(
             rotatingPart.rotation,
@@ -154,7 +139,7 @@ public class AutoTurret : InstallableItem
 
     private void FindTarget()
     {
-        // 현재 목표가 여전히 공격 가능하면 유지
+        // 현재 목표가 유효하면 유지
         if(IsValidTarget(target))
         {
             return;
@@ -206,7 +191,8 @@ public class AutoTurret : InstallableItem
             return false;
         }
 
-        Vector3 direction = enemyCollider.bounds.center - muzzlePoint.position;
+        Vector3 direction = enemyCollider.bounds.center
+            - muzzlePoint.position;
 
         if(direction.sqrMagnitude >
             detectionRadius * detectionRadius)
@@ -214,7 +200,7 @@ public class AutoTurret : InstallableItem
             return false;
         }
 
-        // 적까지 장애물이 없는지 확인
+        // 적과 포탑 사이의 장애물 검사
         if(!TryGetFirstHit(direction, out RaycastHit hit))
         {
             return false;
@@ -223,7 +209,9 @@ public class AutoTurret : InstallableItem
         return hit.collider.GetComponentInParent<Enemy>() == enemy;
     }
 
-    private bool TryGetFirstHit(Vector3 direction, out RaycastHit firstHit)
+    private bool TryGetFirstHit(
+        Vector3 direction,
+        out RaycastHit firstHit)
     {
         firstHit = default;
 
@@ -287,10 +275,14 @@ public class AutoTurret : InstallableItem
 
         if(damageable != null)
         {
-            damageable.OnDamage(damage, hit.point, hit.normal);
+            damageable.OnDamage(
+                damage,
+                hit.point,
+                hit.normal
+            );
         }
 
-        // 총구에서 명중 지점까지 선 표시
+        // 총구에서 명중 위치까지 탄도선 표시
         if(bulletLine != null)
         {
             bulletLine.SetPosition(0, muzzlePoint.position);
