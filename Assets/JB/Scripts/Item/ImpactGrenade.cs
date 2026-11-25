@@ -3,56 +3,49 @@ using UnityEngine;
 
 public class ImpactGrenade : MonoBehaviour
 {
-    private const float LifeTime = 5f;
-
     [Header("폭발")]
-    [SerializeField] private int damage = 30;
     [SerializeField] private float explosionRadius = 3f;
+    [SerializeField] private float damage = 20f;
+    [SerializeField] private LayerMask damageLayers = Physics.AllLayers;
 
     private Rigidbody rb;
     private bool isThrown;
 
-    private HashSet<ReinforceWall> damagedWalls = new HashSet<ReinforceWall>();
-
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
+    }
+
+    public void Throw(
+        Vector3 position,
+        Vector3 direction,
+        float speed,
+        float angle)
+    {
+        gameObject.SetActive(true);
+
+        transform.SetPositionAndRotation(
+            position,
+            Quaternion.identity
+        );
 
         rb.isKinematic = false;
         rb.useGravity = true;
-    }
-
-    public void Throw(Vector3 position, Vector3 direction, float speed, float angle)
-    {
-        CancelInvoke();
-
-        transform.position = position;
-        transform.rotation = Quaternion.identity;
-
         rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
 
         float radians = angle * Mathf.Deg2Rad;
 
-        Vector3 horizontal = Vector3.ProjectOnPlane(direction, Vector3.up);
-
-        if(horizontal.sqrMagnitude < 0.0001f)
-        {
-            horizontal = Vector3.forward;
-        }
-
-        horizontal.Normalize();
+        Vector3 horizontal =
+            Vector3.ProjectOnPlane(direction, Vector3.up).normalized;
 
         Vector3 velocity =
             horizontal * speed * Mathf.Cos(radians)
             + Vector3.up * speed * Mathf.Sin(radians);
 
         isThrown = true;
-        gameObject.SetActive(true);
 
         rb.AddForce(velocity, ForceMode.VelocityChange);
-
-        Invoke(nameof(Deactivate), LifeTime);
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -62,49 +55,61 @@ public class ImpactGrenade : MonoBehaviour
             return;
         }
 
-        Explode();
+        Vector3 position = transform.position;
+
+        Explode(position);
     }
 
-    private void Explode()
+    private void Explode(Vector3 position)
     {
-        if(!isThrown)
-        {
-            return;
-        }
-
         isThrown = false;
 
         Collider[] hits = Physics.OverlapSphere(
-            transform.position,
+            position,
             explosionRadius,
-            Physics.AllLayers,
-            QueryTriggerInteraction.Collide
+            damageLayers,
+            QueryTriggerInteraction.Ignore
         );
 
-        damagedWalls.Clear();
+        HashSet<IDamageable> damagedTargets =
+            new HashSet<IDamageable>();
 
         foreach(Collider hit in hits)
         {
-            ReinforceWall wall = hit.GetComponentInParent<ReinforceWall>();
+            IDamageable damageable =
+                hit.GetComponentInParent<IDamageable>();
 
-            if(wall == null || !damagedWalls.Add(wall))
+            if(damageable == null ||
+               !damagedTargets.Add(damageable))
             {
                 continue;
             }
 
-            wall.TakeDamage(damage);
-        }
+            Vector3 hitPoint = hit.ClosestPoint(position);
 
-        Debug.Log("충격 수류탄 폭발");
+            Vector3 hitNormal = hitPoint - position;
+
+            if(hitNormal.sqrMagnitude < 0.001f)
+            {
+                hitNormal = Vector3.up;
+            }
+            else
+            {
+                hitNormal.Normalize();
+            }
+
+            damageable.OnDamage(
+                damage,
+                hitPoint,
+                hitNormal
+            );
+        }
 
         Deactivate();
     }
 
     private void Deactivate()
     {
-        CancelInvoke();
-        isThrown = false;
-
         rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
 
@@ -113,6 +118,11 @@ public class ImpactGrenade : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
-        Gizmos.DrawWireSphere(transform.position, explosionRadius);
+        Gizmos.color = Color.red;
+
+        Gizmos.DrawWireSphere(
+            transform.position,
+            explosionRadius
+        );
     }
 }
