@@ -6,6 +6,7 @@ public class UsingItems : MonoBehaviour
     private const int MaxWallCount = 2;
     private const int MaxGrenadeCount = 3;
     private const int MaxSpikeTrapCount = 3;
+    private const int MaxSlowTrapCount = 3;
 
     private const float RayHeight = 2f;
     private const float RayDistance = 5f;
@@ -23,6 +24,7 @@ public class UsingItems : MonoBehaviour
     [SerializeField] private KeyCode installKey = KeyCode.T;
     [SerializeField] private KeyCode retrieveKey = KeyCode.V;
     [SerializeField] private KeyCode spikeTrapKey = KeyCode.Alpha4;
+    [SerializeField] private KeyCode slowTrapKey = KeyCode.Alpha5;
 
     [Header("강화벽")]
     [SerializeField] private ReinforceWall wallPrefab;
@@ -41,23 +43,40 @@ public class UsingItems : MonoBehaviour
     [SerializeField] private float spikeThrowSpeed = 8f;
     [SerializeField] private float spikeThrowAngle = 30f;
 
+    [Header("감속덫")]
+    [SerializeField] private SlowTrap slowTrapPrefab;
+    [SerializeField] private float slowThrowSpeed = 8f;
+    [SerializeField] private float slowThrowAngle = 30f;
+
     private Camera playerCamera;
 
-    private ReinforceWall[] walls = new ReinforceWall[MaxWallCount];
-    private ImpactGrenade[] grenades = new ImpactGrenade[MaxGrenadeCount];
-    private SpikeTrap[] spikeTraps = new SpikeTrap[MaxSpikeTrapCount];
+    private ReinforceWall[] walls =
+        new ReinforceWall[MaxWallCount];
+
+    private ImpactGrenade[] grenades =
+        new ImpactGrenade[MaxGrenadeCount];
+
+    private SpikeTrap[] spikeTraps =
+        new SpikeTrap[MaxSpikeTrapCount];
+
+    private SlowTrap[] slowTraps =
+        new SlowTrap[MaxSlowTrapCount];
 
     private Collider[] overlapResults = new Collider[32];
 
     private int remainingGrenades = MaxGrenadeCount;
     private int remainingSpikeTraps = MaxSpikeTrapCount;
+    private int remainingSlowTraps = MaxSlowTrapCount;
 
     private void Awake()
     {
         playerCamera = GetComponentInChildren<Camera>(true);
 
-        if(wallPrefab == null || grenadePrefab == null ||
-           spikeTrapPrefab == null || grenadeSpawnPoint == null ||
+        if(wallPrefab == null ||
+           grenadePrefab == null ||
+           spikeTrapPrefab == null ||
+           slowTrapPrefab == null ||
+           grenadeSpawnPoint == null ||
            playerCamera == null)
         {
             Debug.LogError("UsingItems의 참조를 확인해주세요.");
@@ -79,7 +98,7 @@ public class UsingItems : MonoBehaviour
 
         if(Input.GetKeyDown(retrieveKey))
         {
-            RetrieveWall();
+            RetrieveItem();
         }
 
         if(Input.GetKeyDown(grenadeKey))
@@ -90,6 +109,11 @@ public class UsingItems : MonoBehaviour
         if(Input.GetKeyDown(spikeTrapKey))
         {
             ThrowSpikeTrap();
+        }
+
+        if(Input.GetKeyDown(slowTrapKey))
+        {
+            ThrowSlowTrap();
         }
     }
 
@@ -112,6 +136,12 @@ public class UsingItems : MonoBehaviour
             spikeTraps[i] = Instantiate(spikeTrapPrefab);
             spikeTraps[i].gameObject.SetActive(false);
         }
+
+        for(int i = 0; i < MaxSlowTrapCount; i++)
+        {
+            slowTraps[i] = Instantiate(slowTrapPrefab);
+            slowTraps[i].gameObject.SetActive(false);
+        }
     }
 
     // 강화벽 설치
@@ -126,14 +156,18 @@ public class UsingItems : MonoBehaviour
             return;
         }
 
-        if(!TryGetInstallPosition(out Vector3 position, out Collider ground))
+        if(!TryGetInstallPosition(
+            out Vector3 position,
+            out Collider ground))
         {
             Debug.Log("설치할 바닥이 없습니다.");
             return;
         }
 
         Quaternion rotation = Quaternion.Euler(
-            0f, transform.eulerAngles.y, 0f
+            0f,
+            transform.eulerAngles.y,
+            0f
         );
 
         if(IsBlocked(position, rotation, wall.Size, ground))
@@ -231,47 +265,77 @@ public class UsingItems : MonoBehaviour
         return false;
     }
 
-    // 강화벽 회수
+    // 설치형 아이템 공통 회수
 
-    private void RetrieveWall()
+    private void RetrieveItem()
     {
         Ray ray = playerCamera.ViewportPointToRay(
             new Vector3(0.5f, 0.5f, 0f)
         );
 
-        if(!Physics.Raycast(
+        RaycastHit[] hits = Physics.RaycastAll(
             ray,
-            out RaycastHit hit,
             retrieveDistance,
             Physics.DefaultRaycastLayers,
-            QueryTriggerInteraction.Ignore))
-        {
-            return;
-        }
+            QueryTriggerInteraction.Collide
+        );
 
-        ReinforceWall target =
-            hit.collider.GetComponentInParent<ReinforceWall>();
+        System.Array.Sort(
+            hits,
+            (a, b) => a.distance.CompareTo(b.distance)
+        );
 
-        if(target == null)
+        foreach(RaycastHit hit in hits)
         {
-            return;
-        }
-
-        foreach(ReinforceWall wall in walls)
-        {
-            if(wall != target)
+            // 플레이어 자신의 Collider 무시
+            if(hit.collider.transform.IsChildOf(transform))
             {
                 continue;
             }
 
-            if(Vector3.Distance(
-                transform.position,
-                wall.transform.position) <= retrieveDistance)
+            IRetrievable target =
+                hit.collider.GetComponentInParent<IRetrievable>();
+
+            if(target == null)
             {
-                wall.Retrieve();
-                wallcount++;
+                // 감지용 Trigger는 무시하고 계속 검사
+                if(hit.collider.isTrigger)
+                {
+                    continue;
+                }
+
+                // 벽이나 지형이 가로막고 있으면 회수 불가
+                return;
             }
 
+            if(!target.CanRetrieve)
+            {
+                return;
+            }
+
+            // 강화벽 회수
+            foreach(ReinforceWall wall in walls)
+            {
+                if(ReferenceEquals(target, wall))
+                {
+                    target.Retrieve();
+                    wallcount++;
+                    return;
+                }
+            }
+
+            // 감속덫 회수
+            foreach(SlowTrap trap in slowTraps)
+            {
+                if(ReferenceEquals(target, trap))
+                {
+                    target.Retrieve();
+                    remainingSlowTraps++;
+                    return;
+                }
+            }
+
+            // 현재 플레이어가 관리하지 않는 아이템
             return;
         }
     }
@@ -294,11 +358,9 @@ public class UsingItems : MonoBehaviour
             return;
         }
 
-        Vector3 direction = GetThrowDirection();
-
         grenade.Throw(
             grenadeSpawnPoint.position,
-            direction,
+            GetThrowDirection(),
             throwSpeed,
             throwAngle
         );
@@ -337,11 +399,9 @@ public class UsingItems : MonoBehaviour
             return;
         }
 
-        Vector3 direction = GetThrowDirection();
-
         spikeTrap.Throw(
             grenadeSpawnPoint.position,
-            direction,
+            GetThrowDirection(),
             spikeThrowSpeed,
             spikeThrowAngle
         );
@@ -362,6 +422,47 @@ public class UsingItems : MonoBehaviour
         return null;
     }
 
+    // 감속덫 투척
+
+    private void ThrowSlowTrap()
+    {
+        if(remainingSlowTraps <= 0)
+        {
+            Debug.Log("감속덫이 없습니다.");
+            return;
+        }
+
+        SlowTrap slowTrap = GetAvailableSlowTrap();
+
+        if(slowTrap == null)
+        {
+            Debug.Log("사용 가능한 감속덫이 없습니다.");
+            return;
+        }
+
+        slowTrap.Throw(
+            grenadeSpawnPoint.position,
+            GetThrowDirection(),
+            slowThrowSpeed,
+            slowThrowAngle
+        );
+
+        remainingSlowTraps--;
+    }
+
+    private SlowTrap GetAvailableSlowTrap()
+    {
+        foreach(SlowTrap slowTrap in slowTraps)
+        {
+            if(!slowTrap.gameObject.activeSelf)
+            {
+                return slowTrap;
+            }
+        }
+
+        return null;
+    }
+
     // 공통 투척 방향
 
     private Vector3 GetThrowDirection()
@@ -374,8 +475,11 @@ public class UsingItems : MonoBehaviour
             targetPosition - grenadeSpawnPoint.position;
 
         direction.y = 0f;
+
         return direction.normalized;
     }
+
+    // 회수 안내
 
     private void detectedObject()
     {
@@ -388,17 +492,44 @@ public class UsingItems : MonoBehaviour
             new Vector3(0.5f, 0.5f, 0f)
         );
 
-        if(Physics.Raycast(
+        RaycastHit[] hits = Physics.RaycastAll(
             ray,
-            out RaycastHit hit,
-            1f,
+            retrieveDistance,
             Physics.DefaultRaycastLayers,
-            QueryTriggerInteraction.Ignore))
+            QueryTriggerInteraction.Collide
+        );
+
+        System.Array.Sort(
+            hits,
+            (a, b) => a.distance.CompareTo(b.distance)
+        );
+
+        foreach(RaycastHit hit in hits)
         {
-            if(hit.collider.GetComponentInParent<ReinforceWall>() != null)
+            if(hit.collider.transform.IsChildOf(transform))
+            {
+                continue;
+            }
+
+            IRetrievable target =
+                hit.collider.GetComponentInParent<IRetrievable>();
+
+            if(target == null)
+            {
+                if(hit.collider.isTrigger)
+                {
+                    continue;
+                }
+
+                return;
+            }
+
+            if(target.CanRetrieve)
             {
                 checkpointMarine.Say($"{retrieveKey}를 눌러 회수");
             }
+
+            return;
         }
     }
 }
