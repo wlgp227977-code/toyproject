@@ -5,7 +5,7 @@ public class SceneController : MonoBehaviour
 {
     public void StartGame()
     {
-        SceneManager.LoadScene("CheckpointRelay");
+        SceneManager.LoadScene("Equipment Scene");
     }
     public void ExitGame()
     {
