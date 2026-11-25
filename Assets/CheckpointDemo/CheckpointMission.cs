@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Unity.AI.Navigation;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.SceneManagement;
 
 namespace ZeroCola.Checkpoint
 {
@@ -83,10 +84,20 @@ namespace ZeroCola.Checkpoint
         }
         public void Deploy()
         {
-            if (Phase == MissionPhase.Won || Phase == MissionPhase.Lost) CreateRound();
+            if (Phase == MissionPhase.Won || Phase == MissionPhase.Lost)
+            {
+                Time.timeScale = 1f;
+                SceneManager.LoadScene(0);
+                return;
+            }
+
             if (Phase != MissionPhase.Briefing || !Marine) return;
-            objective.Start(); Marine.SetControl(true);
-            foreach (var post in sentryPosts) Spawn(0, post, false);
+
+            objective.Start();
+            Marine.SetControl(true);
+
+            foreach (var post in sentryPosts)
+                Spawn(0, post, false);
         }
         private void Update()
         {

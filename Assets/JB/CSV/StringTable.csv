@@ -1,0 +1,12 @@
+Key,ko,en,jaITEM_WALL_NAME,강화벽,Reinforced Wall,強化壁
+ITEM_WALL_DESC,설치하여 좀비의 이동 경로를 차단합니다.,Blocks zombie movement when installed.,設置するとゾンビの移動経路を遮断します。
+ITEM_GRENADE_NAME,충격 수류탄,Impact Grenade,衝撃手榴弾
+ITEM_GRENADE_DESC,충돌 시 폭발하여 범위 내 대상에게 피해를 줍니다.,Explodes on impact and damages targets within range.,衝突すると爆発し範囲内の対象にダメージを与えます。
+UI_LOADOUT_TITLE,장비 선택,Loadout Selection,装備選択
+UI_EQUIP,장착,Equip,装備
+UI_UNEQUIP,장착 해제,Unequip,装備解除
+UI_START,게임 시작,Start Game,ゲーム開始
+UI_SELECTED,선택 완료,Selected,選択完了
+MSG_WALL_LIMIT,최대 설치 개수에 도달했습니다.,Maximum wall limit reached.,設置可能な最大数に達しました。
+MSG_GRENADE_EMPTY,수류탄이 없습니다.,No grenades remaining.,手榴弾がありません。
+MSG_INSTALL_BLOCKED,설치할 수 없습니다.,Cannot install here.,ここには設置できません。

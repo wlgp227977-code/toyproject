@@ -1,18 +1,24 @@
 using UnityEngine;
-
+using ZeroCola.Checkpoint;
 public class UsingItems : MonoBehaviour
 {
-    private const int MaxWallCount = 5;
-    private const int MaxGrenadeCount = 5;
+    [SerializeField]
+    private const int MaxWallCount = 2;
+    [SerializeField]
+    private const int MaxGrenadeCount = 3;
 
+    [SerializeField]
+    private CheckpointMarine checkpointMarine;
+    public int wallcount {get; private set;} = MaxWallCount;
     private const float RayHeight = 2f;
     private const float RayDistance = 5f;
     private const float CheckMargin = 0.02f;
     private const float AimDistance = 30f;
-
+    public string Notice { get; private set; }
+    public float NoticeUntil { get; private set; }
     [Header("키 설정 (임시)")]
     [SerializeField] private KeyCode grenadeKey = KeyCode.G;
-    [SerializeField] private KeyCode installKey = KeyCode.C;
+    [SerializeField] private KeyCode installKey = KeyCode.T;
     [SerializeField] private KeyCode retrieveKey = KeyCode.V;
 
     [Header("강화벽")]
@@ -52,6 +58,7 @@ public class UsingItems : MonoBehaviour
 
     private void Update()
     {
+        detectedObject();
         if(Input.GetKeyDown(installKey))
         {
             InstallWall();
@@ -112,6 +119,7 @@ public class UsingItems : MonoBehaviour
         }
 
         wall.Install(position, rotation);
+        wallcount--;
     }
 
     private ReinforceWall GetAvailableWall()
@@ -208,7 +216,7 @@ public class UsingItems : MonoBehaviour
         }
 
         ReinforceWall target = hit.collider.GetComponentInParent<ReinforceWall>();
-
+        
         if(target == null)
         {
             return;
@@ -225,6 +233,7 @@ public class UsingItems : MonoBehaviour
                 <= retrieveDistance)
             {
                 wall.Retrieve();
+                wallcount++;
             }
 
             return;
@@ -267,6 +276,21 @@ public class UsingItems : MonoBehaviour
         remainingGrenades--;
     }
 
+    private void detectedObject()
+    {
+        Ray ray = playerCamera.ViewportPointToRay(
+            new Vector3(0.5f, 0.5f, 0f)
+        );
+
+        if(Physics.Raycast(ray, out RaycastHit hit, 1f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore))
+        {
+            if(hit.collider.GetComponentInParent<ReinforceWall>() != null)
+            {
+                checkpointMarine.Say($"{retrieveKey}를 눌러 회수");
+            }
+        }
+    }
+
     private ImpactGrenade GetAvailableGrenade()
     {
         foreach(ImpactGrenade grenade in grenades)
@@ -279,4 +303,5 @@ public class UsingItems : MonoBehaviour
 
         return null;
     }
+    //private void Say(string text) { Notice=text; NoticeUntil=Time.time+1.4f; }
 }
