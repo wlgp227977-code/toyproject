@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3222985fb128fd4b8fffe3d36fb4cb8, type: 3}
+  m_Name: NewBarricade
+  m_EditorClassIdentifier: Assembly-CSharp::BarricadeData
+  itemId: 
+  fallbackName: 
+  fallbackDescription: 
+  icon: {fileID: 0}
+  worldPrefab: {fileID: 0}
+  equippedPrefab: {fileID: 2050131535635886058, guid: f056d1fb6845aaa45953e6a277849bfb, type: 3}
+  ikProfile:
+    hipPose:
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0}
+    sprintPose:
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0}
+    lowReadyPose:
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0}
+    highReadyPose:
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0}
+    rightHandWeight: 1
+    leftHandWeight: 1
+    rightElbowWeight: 1
+    leftElbowWeight: 1
+    spineWeight: 1
+    shoulderWeight: 0.5
+    blendSpeed: 12
+  animationSet:
+    idle: {fileID: 0}
+    gripPose: {fileID: 0}
+    sprint: {fileID: 0}
+    equip: {fileID: 0}
+    unequip: {fileID: 0}
+    use: {fileID: 0}
+    tacticalReload: {fileID: 0}
+    emptyReload: {fileID: 0}
+    fire: {fileID: 0}
+    inspect: {fileID: 0}
+  maxHealth: 300
+  placement:
+    previewPrefab: {fileID: 0}
+    deployedPrefab: {fileID: 0}
+    distance: 3
+    maxGroundAngle: 15
+    boundsCenter: {x: 0, y: 0.6, z: 0}
+    boundsSize: {x: 2, y: 1.18, z: 0.5}
+    surfaceMask:
+      serializedVersion: 2
+      m_Bits: 0
+    rayMask:
+      serializedVersion: 2
+      m_Bits: 4294967295
+    obstacleMask:
+      serializedVersion: 2
+      m_Bits: 4294967295

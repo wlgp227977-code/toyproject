@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9901f4e1a5795fa4cae522ce167a566c, type: 3}
+  m_Name: M1911
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  itemId: Pistol_01
+  fallbackName: Pistol_01.Name
+  fallbackDescription: Pistol_01.Des
+  icon: {fileID: 0}
+  worldPrefab: {fileID: 3552136391945100611, guid: 102dc933ecd95af4db993c2dc39a3499, type: 3}
+  equippedPrefab: {fileID: 3552136391945100611, guid: 102dc933ecd95af4db993c2dc39a3499, type: 3}
+  ikProfile:
+    hipPose:
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0}
+    sprintPose:
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0}
+    lowReadyPose:
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0}
+    highReadyPose:
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0}
+    rightHandWeight: 1
+    leftHandWeight: 1
+    rightElbowWeight: 1
+    leftElbowWeight: 1
+    spineWeight: 1
+    shoulderWeight: 0.5
+    blendSpeed: 12
+  animationSet:
+    idle: {fileID: 0}
+    gripPose: {fileID: 0}
+    sprint: {fileID: 0}
+    equip: {fileID: 0}
+    unequip: {fileID: 0}
+    use: {fileID: 0}
+    tacticalReload: {fileID: 0}
+    emptyReload: {fileID: 0}
+    fire: {fileID: 0}
+    inspect: {fileID: 0}
+  maxStack: 1
+  weaponSlot: 1
+  damage: 15
+  fireRate: 900
+  range: 50
+  isAutomatic: 0
+  isOneHanded: 0
+  magazineSize: 15
+  maxReserveAmmo: 60
+  reloadTime: 3
+  adsFOV: 30
+  adsSpeed: 10
+  recoilPosition: {x: 0, y: 0, z: 0}
+  recoilRotation: {x: 0, y: 0, z: 0}
+  recoilRecoverySpeed: 10
+  motionProfile:
+    swayAmount: 0.02
+    swayRotation: 2
+    swaySmooth: 8
+    bobFrequency: 7
+    bobAmplitude: 0.015
+    breathingFrequency: 1
+    breathingAmplitude: 0.003
+    sprintBobMultiplier: 1.8
+    adsSwayMultiplier: 0.3
+    adsBobMultiplier: 0.2
+    collisionDistance: 0.6
+    collisionOffset: 0.25
+    collisionSmooth: 12
