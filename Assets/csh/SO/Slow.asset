@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a09547ecd14d9e44f84e1fd377dcb35e, type: 3}
+  m_Name: Slow
+  m_EditorClassIdentifier: Assembly-CSharp::ThrowableData
+  itemId: Th_02
+  fallbackName: Th_02.Name
+  fallbackDescription: Th_02.Des
+  icon: {fileID: 0}
+  worldPrefab: {fileID: 4808599035146817378, guid: 38d921842dedc2149afa9dc0c09ba4f3, type: 3}
+  equippedPrefab: {fileID: 4808599035146817378, guid: 38d921842dedc2149afa9dc0c09ba4f3, type: 3}
+  ikProfile:
+    hipPose:
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0}
+    sprintPose:
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0}
+    lowReadyPose:
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0}
+    highReadyPose:
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0}
+    rightHandWeight: 1
+    leftHandWeight: 1
+    rightElbowWeight: 1
+    leftElbowWeight: 1
+    spineWeight: 1
+    shoulderWeight: 0.5
+    blendSpeed: 12
+  animationSet:
+    idle: {fileID: 0}
+    gripPose: {fileID: 0}
+    sprint: {fileID: 0}
+    equip: {fileID: 0}
+    unequip: {fileID: 0}
+    use: {fileID: 0}
+    tacticalReload: {fileID: 0}
+    emptyReload: {fileID: 0}
+    fire: {fileID: 0}
+    inspect: {fileID: 0}
+  maxStack: 3
+  throwableType: 2
+  damage: 0
+  radius: 0
+  throwForce: 12
+  delayTime: 3
+  thrownPrefab: {fileID: 2034715443365918354, guid: ae9952febbeff1046ab029c54c6914e6, type: 3}
+  placement:
+    previewPrefab: {fileID: 0}
+    deployedPrefab: {fileID: 0}
+    distance: 3
+    maxGroundAngle: 15
+    boundsCenter: {x: 0, y: 0.6, z: 0}
+    boundsSize: {x: 2, y: 1.18, z: 0.5}
+    surfaceMask:
+      serializedVersion: 2
+      m_Bits: 0
+    rayMask:
+      serializedVersion: 2
+      m_Bits: 4294967295
+    obstacleMask:
+      serializedVersion: 2
+      m_Bits: 4294967295

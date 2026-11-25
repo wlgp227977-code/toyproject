@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[DisallowMultipleComponent]
 [DefaultExecutionOrder(-60)]
 [RequireComponent(typeof(PlayerEquipment), typeof(WeaponAmmoAction))]
 public sealed class WeaponGameplayRecoil : MonoBehaviour

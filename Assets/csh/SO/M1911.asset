@@ -64,6 +64,37 @@ MonoBehaviour:
   recoilPosition: {x: 0, y: 0, z: 0}
   recoilRotation: {x: 0, y: 0, z: 0}
   recoilRecoverySpeed: 10
+  gameplayRecoil:
+    pitchPerShot: 1.4
+    yawPerShot: 0.5
+    maxPitch: 18
+    maxYaw: 5
+    recoveryDelay: 0.12
+    recoveryDegreesPerSecond: 28
+    adsMultiplier: 0.7
+  visualRecoil:
+    positionImpulse: {x: 0, y: 0, z: -6}
+    rotationImpulse: {x: -10, y: 3, z: 0}
+    cameraRotationImpulse: {x: -10, y: 2, z: 0}
+    maxPosition: 0.08
+    maxRotation: 8
+    maxCameraRotation: 1.5
+    stiffness: 130
+    damping: 18
+    adsMultiplier: 0.5
+  spread:
+    hipAngle: 1.5
+    adsAngle: 0.15
+    bloomPerShot: 0.2
+    maxBloom: 2.5
+    recoveryDelay: 0.12
+    recoveryPerSecond: 5
+    adsBloomMultiplier: 0.5
+  aimProfile:
+    logicalMuzzleOffset: {x: 0, y: 0, z: 0}
+    autoAlignSight: 1
+    sightDistance: 0.35
+    fallbackADSOffset: {x: -0.25, y: 0.25, z: 0}
   motionProfile:
     swayAmount: 0.02
     swayRotation: 2

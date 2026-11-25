@@ -12,6 +12,7 @@ public sealed class WeaponHitscanResolver : MonoBehaviour, IWeaponShotResolver
 
     private void Awake()
     {
+        if (playerCamera == null) playerCamera = GetComponentInChildren<Camera>(true);
         if (playerCamera == null) playerCamera = Camera.main;
         if (spread == null) spread = GetComponent<WeaponSpread>();
     }

@@ -17,7 +17,7 @@ MonoBehaviour:
   fallbackDescription: 
   icon: {fileID: 0}
   worldPrefab: {fileID: 0}
-  equippedPrefab: {fileID: 2050131535635886058, guid: f056d1fb6845aaa45953e6a277849bfb, type: 3}
+  equippedPrefab: {fileID: 8908566446722732234, guid: 62b61bdb5491add4198832067a44b333, type: 3}
   ikProfile:
     hipPose:
       position: {x: 0, y: 0, z: 0}
@@ -51,18 +51,19 @@ MonoBehaviour:
     inspect: {fileID: 0}
   maxHealth: 300
   placement:
-    previewPrefab: {fileID: 0}
-    deployedPrefab: {fileID: 0}
+    previewPrefab: {fileID: 2050131535635886058, guid: f056d1fb6845aaa45953e6a277849bfb, type: 3}
+    deployedPrefab: {fileID: 2050131535635886058, guid: 8b9533b0c43f69e42a05c2dd252c7a8b, type: 3}
     distance: 3
     maxGroundAngle: 15
+    deployedLocalOffset: {x: 0, y: 0, z: 0}
     boundsCenter: {x: 0, y: 0.6, z: 0}
     boundsSize: {x: 2, y: 1.18, z: 0.5}
     surfaceMask:
       serializedVersion: 2
-      m_Bits: 0
+      m_Bits: 1024
     rayMask:
       serializedVersion: 2
-      m_Bits: 4294967295
+      m_Bits: 1024
     obstacleMask:
       serializedVersion: 2
-      m_Bits: 4294967295
+      m_Bits: 63999

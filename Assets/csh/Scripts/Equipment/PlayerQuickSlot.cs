@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[DefaultExecutionOrder(50)]
 [RequireComponent(typeof(PlayerInventory), typeof(PlayerEquipment), typeof(PlayerBarricadeInventory))]
 [RequireComponent(typeof(PlayerEquipmentActions))]
 public sealed class PlayerQuickSlot : MonoBehaviour
@@ -19,7 +20,7 @@ public sealed class PlayerQuickSlot : MonoBehaviour
         equipment = GetComponent<PlayerEquipment>(); actions = GetComponent<PlayerEquipmentActions>();
     }
     private void Start() => RestoreWeapon();
-    public void SetInputEnabled(bool value) { inputEnabled = value; if (!value) actions.Cancel(); }
+    public void SetInputEnabled(bool value) { inputEnabled = value; if (!value && actions != null) actions.Cancel(); }
     private void OnDisable() { if (actions != null) actions.Cancel(); }
     private void Update()
     {

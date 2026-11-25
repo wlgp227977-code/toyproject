@@ -13,6 +13,10 @@ public class SlowTrap : InstallableItem
     [SerializeField] private LayerMask obstacleLayers;
     [SerializeField] private LayerMask enemyLayers;
 
+    [Header("지속 시간")]
+    [SerializeField, Min(0.1f)] private float duration = 15f;
+    [SerializeField, Min(0.05f)] private float detectionHeight = 0.35f;
+
     [Header("전개")]
     [SerializeField] private float maxSize = 3f;
     [SerializeField] private float thickness = 0.1f;
@@ -25,12 +29,20 @@ public class SlowTrap : InstallableItem
     private Rigidbody rb;
     private bool isThrown;
     private bool isDeployed;
+    private float expiresAt;
+    private Vector3 areaCenter;
+    private Vector3 areaHalfExtents;
 
-    private readonly Dictionary<Collider, ISlowable> colliders
-        = new Dictionary<Collider, ISlowable>();
+    private readonly TrapTargetArea targetArea = new TrapTargetArea();
 
-    private readonly Dictionary<ISlowable, int> targets
-        = new Dictionary<ISlowable, int>();
+    public bool IsDeployed => isDeployed;
+    public float RemainingDuration => isDeployed
+        ? Mathf.Max(0f, expiresAt - Time.time) : 0f;
+
+    private readonly Dictionary<Enemy, ISlowable> slowedTargets =
+        new Dictionary<Enemy, ISlowable>();
+
+    private readonly List<Enemy> departedTargets = new List<Enemy>();
 
     public override bool CanRetrieve =>
         gameObject.activeSelf && isDeployed;
@@ -61,6 +73,8 @@ public class SlowTrap : InstallableItem
 
         isThrown = true;
         isDeployed = false;
+        expiresAt = 0f;
+        targetArea.Clear();
 
         rb.isKinematic = false;
         rb.useGravity = true;
@@ -147,6 +161,16 @@ public class SlowTrap : InstallableItem
         deployedTrapSkin.localScale =
             new Vector3(width, thickness, depth);
 
+        // 실제 전개 폭/깊이를 사용하고 바닥 위쪽의 얇은 범위만 검사한다.
+        float height = Mathf.Max(0.05f, detectionHeight);
+        areaCenter = new Vector3(
+            deployedTrapSkin.position.x,
+            position.y + height * 0.5f,
+            deployedTrapSkin.position.z
+        );
+        areaHalfExtents = new Vector3(width * 0.5f, height * 0.5f, depth * 0.5f);
+
+        expiresAt = Time.time + Mathf.Max(0.1f, duration);
         isDeployed = true;
         deployedTrap.SetActive(true);
     }
@@ -172,120 +196,83 @@ public class SlowTrap : InstallableItem
     }
 
 
-    private void OnTriggerEnter(Collider other)
+    private void FixedUpdate()
     {
-
         if (!isDeployed)
+            return;
+
+        if (Time.time >= expiresAt)
         {
+            // 자연 만료는 회수로 처리하지 않는다.
+            gameObject.SetActive(false);
             return;
         }
 
-        if ((enemyLayers.value & (1 << other.gameObject.layer)) == 0)
+        var present = targetArea.Collect(areaCenter, areaHalfExtents, enemyLayers);
+
+        // 죽음, 풀 반환, Collider 비활성화 또는 범위 이탈 시 감속을 해제한다.
+        departedTargets.Clear();
+        foreach (var pair in slowedTargets)
         {
-            return;
+            if (!present.ContainsKey(pair.Key))
+                departedTargets.Add(pair.Key);
         }
 
-        if (colliders.ContainsKey(other))
+        foreach (Enemy enemy in departedTargets)
         {
-            return;
+            ISlowable slowable = slowedTargets[enemy];
+            slowedTargets.Remove(enemy);
+            RemoveSlow(slowable);
         }
 
-        Enemy enemy = other.GetComponentInParent<Enemy>();
-
-        if (enemy == null || enemy.IsDead)
+        // Collider가 여러 개인 적도 한 번만 감속시킨다.
+        foreach (var pair in present)
         {
-            return;
-        }
+            if (slowedTargets.ContainsKey(pair.Key))
+                continue;
 
-        ISlowable slowable =
-            other.GetComponentInParent<ISlowable>();
+            ISlowable slowable = pair.Value.GetComponentInParent<ISlowable>();
+            if (slowable == null)
+                continue;
 
-        if (slowable == null)
-        {
-            return;
-        }
-
-        colliders.Add(other, slowable);
-
-        if (targets.TryGetValue(slowable, out int count))
-        {
-            targets[slowable] = count + 1;
-        }
-        else
-        {
-            targets.Add(slowable, 1);
-            slowable.ApplySlow(this, slowMultiplier);
-        }
-    }
-
-
-    private void OnTriggerExit(Collider other)
-    {
-        if (!colliders.TryGetValue(other, out ISlowable slowable))
-        {
-            return;
-        }
-
-        colliders.Remove(other);
-
-        if (!targets.TryGetValue(slowable, out int count))
-        {
-            return;
-        }
-
-        if (count > 1)
-        {
-            targets[slowable] = count - 1;
-        }
-        else
-        {
-            targets.Remove(slowable);
-
-            if (slowable is MonoBehaviour behaviour &&
-               behaviour == null)
-            {
-                return;
-            }
-
-            slowable.RemoveSlow(this);
+            slowedTargets.Add(pair.Key, slowable);
+            slowable.ApplySlow(this, Mathf.Clamp01(slowMultiplier));
         }
     }
 
     public override void Retrieve()
     {
         if (!CanRetrieve)
-        {
             return;
-        }
 
-        ClearSlow();
-        isDeployed = false;
+        base.Retrieve(); // OnDisable에서 효과와 상태 초기화
+    }
 
-        base.Retrieve();
+    private void RemoveSlow(ISlowable slowable)
+    {
+        if (slowable == null ||
+            (slowable is UnityEngine.Object obj && obj == null))
+            return;
+
+        slowable.RemoveSlow(this);
     }
 
     private void ClearSlow()
     {
-        foreach (ISlowable slowable in targets.Keys)
-        {
-            if (slowable is MonoBehaviour behaviour &&
-               behaviour == null)
-            {
-                continue;
-            }
+        foreach (ISlowable slowable in slowedTargets.Values)
+            RemoveSlow(slowable);
 
-            slowable.RemoveSlow(this);
-        }
-
-        targets.Clear();
-        colliders.Clear();
+        slowedTargets.Clear();
+        departedTargets.Clear();
     }
 
     private void OnDisable()
     {
-        ClearSlow();
-
         isThrown = false;
         isDeployed = false;
+        expiresAt = 0f;
+
+        ClearSlow();
+        targetArea.Clear();
     }
 }

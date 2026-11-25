@@ -11,6 +11,7 @@ public sealed class PlayerInventory : MonoBehaviour
         [Min(0)] public int loadedAmmo;
         [Min(0)] public int reserveAmmo;
     }
+    [SerializeField, Range(2, 3)] private int throwableTypeCapacity = 3;
     [SerializeField] private StartingItem[] startingItems = Array.Empty<StartingItem>();
     private readonly List<InventoryEntry> items = new List<InventoryEntry>(8);
     public IReadOnlyList<InventoryEntry> Items => items.AsReadOnly();
@@ -26,12 +27,13 @@ public sealed class PlayerInventory : MonoBehaviour
                 Debug.LogWarning("Invalid starting item / capacity exceeded", this);
         }
     }
-    private static int Capacity(ItemSlot slot)
+    private int Capacity(ItemSlot slot)
     {
         switch (slot)
         {
             case ItemSlot.Primary: case ItemSlot.Secondary: return 1;
-            case ItemSlot.Throwable: case ItemSlot.Turret: case ItemSlot.Consumable: return 2;
+            case ItemSlot.Throwable: return Mathf.Clamp(throwableTypeCapacity, 2, 3);
+            case ItemSlot.Turret: case ItemSlot.Consumable: return 2;
             default: return 0;
         }
     }

@@ -1,6 +1,7 @@
 using UnityEngine;
 
-public enum ThrowableType { Grenade, Trap }
+// Keep the original serialized values. Trap is the legacy prefab-driven type.
+public enum ThrowableType { Grenade = 0, Trap = 1, SlowTrap = 2, SpikeTrap = 3 }
 
 [CreateAssetMenu(menuName = "Game/Loadout/Throwable", fileName = "NewThrowable")]
 public sealed class ThrowableData : ItemData, IPlaceableData
@@ -11,7 +12,8 @@ public sealed class ThrowableData : ItemData, IPlaceableData
     [Min(0)] public float throwForce = 12;
     [Min(0)] public float delayTime = 3;
     public GameObject thrownPrefab;
-    public PlacementSettings placement = new PlacementSettings();
-    public PlacementSettings Placement => throwableType == ThrowableType.Trap ? placement : null;
+    [HideInInspector] public PlacementSettings placement = new PlacementSettings();
+    // All throwables now deploy via their team projectile scripts.
+    public PlacementSettings Placement => null;
     public override ItemSlot Slot => ItemSlot.Throwable;
 }

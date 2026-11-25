@@ -5,7 +5,7 @@ public sealed class ThrowableAction : MonoBehaviour, IEquipmentAction
     [SerializeField] private MonoBehaviour launcher;
 
     public bool Supports(EquipmentData data) =>
-        data is ThrowableData item && item.throwableType == ThrowableType.Grenade;
+        data is ThrowableData;
 
     public void Tick(PlayerEquipment equipment, EquipmentInput input)
     {
@@ -18,7 +18,10 @@ public sealed class ThrowableAction : MonoBehaviour, IEquipmentAction
 
         if (launcher == null || !launcher.isActiveAndEnabled ||
             !(launcher is IThrowableLauncher service))
+        {
+            Debug.LogWarning("Assign an enabled IThrowableLauncher to ThrowableAction.", this);
             return;
+        }
 
         // The launcher must not modify the inventory.
         if (!service.TryLaunch(data, equipment.Rig))

@@ -39,3 +39,17 @@ public sealed class WeaponSpreadEditor : Editor
         EditorGUILayout.LabelField("Spread angle", $"{s.CurrentAngle:F2} deg");
     }
 }
+
+[CustomEditor(typeof(WeaponVisualRecoil))]
+public sealed class WeaponVisualRecoilEditor : Editor
+{
+    public override bool RequiresConstantRepaint() => Application.isPlaying;
+    public override void OnInspectorGUI()
+    {
+        DrawDefaultInspector();
+        if (!Application.isPlaying) return;
+        var r = (WeaponVisualRecoil)target;
+        EditorGUILayout.Vector3Field("Position offset (m)", r.PositionOffset);
+        EditorGUILayout.Vector3Field("Rotation offset (deg)", r.RotationOffset);
+    }
+}

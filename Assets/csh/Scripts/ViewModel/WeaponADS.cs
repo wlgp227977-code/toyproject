@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[DisallowMultipleComponent]
 [DefaultExecutionOrder(-80)]
 [RequireComponent(typeof(PlayerEquipment), typeof(WeaponAmmoAction))]
 public sealed class WeaponADS : MonoBehaviour
@@ -11,6 +12,7 @@ public sealed class WeaponADS : MonoBehaviour
     private PlayerEquipment equipment;
     private WeaponAmmoAction ammo;
     private PlayerQuickSlot quickSlot;
+    private WeaponWallRetract wallRetract;
     private Vector3 restPosition;
     private Vector3 targetOffset;
     private float restFov;
@@ -23,6 +25,8 @@ public sealed class WeaponADS : MonoBehaviour
         equipment = GetComponent<PlayerEquipment>();
         ammo = GetComponent<WeaponAmmoAction>();
         quickSlot = GetComponent<PlayerQuickSlot>();
+        wallRetract = GetComponent<WeaponWallRetract>();
+        if (playerCamera == null) playerCamera = GetComponentInChildren<Camera>(true);
         if (playerCamera == null) playerCamera = Camera.main;
         if (playerCamera == null || gameplayAim == null || adsPivot == null || adsPivot.parent == null)
         { Debug.LogWarning("Assign ADS camera, aim and pivot", this); enabled = false; return; }
@@ -53,6 +57,7 @@ public sealed class WeaponADS : MonoBehaviour
         if (!p.autoAlignSight || sight == null || visualRecoilPivot == null ||
             visualRecoilPivot.parent != adsPivot || !sight.IsChildOf(visualRecoilPivot)) return;
         Vector3 neutralSight = adsPivot.TransformPoint(visualRecoilPivot.InverseTransformPoint(sight.position));
+        if (wallRetract != null) neutralSight -= wallRetract.WorldOffset;
         Vector3 desired = gameplayAim.TransformPoint(Vector3.forward * Mathf.Max(.05f, p.sightDistance));
         targetOffset = adsPivot.parent.InverseTransformVector(desired - neutralSight);
     }

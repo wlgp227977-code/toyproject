@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[DisallowMultipleComponent]
 [DefaultExecutionOrder(-40)]
 [RequireComponent(typeof(PlayerEquipment), typeof(WeaponAmmoAction))]
 public sealed class WeaponVisualRecoil : MonoBehaviour
@@ -37,9 +38,9 @@ public sealed class WeaponVisualRecoil : MonoBehaviour
         rotation.Impulse(p.rotationImpulse * scale);
         camera.Impulse(p.cameraRotationImpulse * scale);
     }
-    private void Update()
+    private void LateUpdate()
     {
-        if (!(equipment.CurrentData is WeaponData data) || data.visualRecoil == null) return;
+        if (!(equipment.CurrentData is WeaponData data) || data.visualRecoil == null || Time.deltaTime <= 0f) return;
         var p = data.visualRecoil;
         position.Step(Time.deltaTime, p.stiffness, p.damping, p.maxPosition);
         rotation.Step(Time.deltaTime, p.stiffness, p.damping, p.maxRotation);

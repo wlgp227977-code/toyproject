@@ -16,13 +16,12 @@ TagManager:
   - Enemy
   - WeaponPreview
   - 
-  - 
-  - 
+  - Floor
+  - Trap
   - Test
   - Weapon
-  - 
-  - 
-  - 
+  - Interactable
+  - handle
   - 
   - 
   - 

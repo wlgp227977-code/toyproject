@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7964038720741496714}
   - component: {fileID: 8178440620187956347}
   - component: {fileID: 7389569735906034582}
-  m_Layer: 6
+  m_Layer: 15
   m_Name: 'ImpactGrenade '
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76,6 +76,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ImpactGrenade
   damage: 30
   explosionRadius: 5
+  damageLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &8012298977273975187
 GameObject:
   m_ObjectHideFlags: 0
@@ -88,7 +91,7 @@ GameObject:
   - component: {fileID: 3276186723422957251}
   - component: {fileID: 2823538022379972487}
   - component: {fileID: 3924646464512121553}
-  m_Layer: 6
+  m_Layer: 15
   m_Name: Skin
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -252,9 +255,25 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -8324167613456183619, guid: 21e8afef6092dd34caf660dcf4ab472c, type: 3}
+      propertyPath: m_Layer
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 270668371211418519, guid: 21e8afef6092dd34caf660dcf4ab472c, type: 3}
+      propertyPath: m_Layer
+      value: 15
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 21e8afef6092dd34caf660dcf4ab472c, type: 3}
       propertyPath: m_Name
       value: TAG-19
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 21e8afef6092dd34caf660dcf4ab472c, type: 3}
+      propertyPath: m_Layer
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 4464914421437383583, guid: 21e8afef6092dd34caf660dcf4ab472c, type: 3}
+      propertyPath: m_Layer
+      value: 15
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
