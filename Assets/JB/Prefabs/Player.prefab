@@ -238,6 +238,7 @@ MonoBehaviour:
   installKey: 99
   retrieveKey: 118
   spikeTrapKey: 52
+  slowTrapKey: 53
   wallPrefab: {fileID: 5642958679359075828, guid: fab6f88ce931124468876c00da4ee113, type: 3}
   installDistance: 2
   retrieveDistance: 2
@@ -251,6 +252,9 @@ MonoBehaviour:
   spikeTrapPrefab: {fileID: 5224364671548362981, guid: 71fd9faef859e7e4ca89090a4b06fb01, type: 3}
   spikeThrowSpeed: 8
   spikeThrowAngle: 30
+  slowTrapPrefab: {fileID: 2643465119005805247, guid: 0031f3734875f3c41a77ac9a54488531, type: 3}
+  slowThrowSpeed: 8
+  slowThrowAngle: 30
 --- !u!1 &3725468098646328065
 GameObject:
   m_ObjectHideFlags: 0
