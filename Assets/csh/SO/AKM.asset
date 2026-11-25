@@ -67,8 +67,8 @@ MonoBehaviour:
   gameplayRecoil:
     pitchPerShot: 1.4
     yawPerShot: 0.5
-    maxPitch: 18
-    maxYaw: 5
+    maxPitch: 40
+    maxYaw: 20
     recoveryDelay: 0.12
     recoveryDegreesPerSecond: 28
     adsMultiplier: 0.7

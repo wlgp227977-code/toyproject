@@ -232,7 +232,7 @@ MonoBehaviour:
     m_Value: 20.8
   focalLength:
     m_OverrideState: 1
-    m_Value: 79
+    m_Value: 62
   bladeCount:
     m_OverrideState: 0
     m_Value: 5
