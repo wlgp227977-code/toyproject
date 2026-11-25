@@ -1,8 +1,9 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Events;
 
-public class Enemy : MonoBehaviour, IDamageable, IVisibleTarget
+public class Enemy : MonoBehaviour, IDamageable, IVisibleTarget, ISlowable
 {
     public enum Status
     {
@@ -35,8 +36,11 @@ public class Enemy : MonoBehaviour, IDamageable, IVisibleTarget
     private Animator enemyAnimator;
     private AudioSource enemyAudioSource;
 
-    public static readonly int IdHasTarget = Animator.StringToHash("HasTarget");
-    public static readonly int IdDie = Animator.StringToHash("Die");
+    public static readonly int IdHasTarget =
+        Animator.StringToHash("HasTarget");
+
+    public static readonly int IdDie =
+        Animator.StringToHash("Die");
 
     [SerializeField] private float startingHealth = 100f;
 
@@ -44,13 +48,18 @@ public class Enemy : MonoBehaviour, IDamageable, IVisibleTarget
     public bool IsDead { get; private set; }
     public UnityEvent OnDead;
 
+    // 감속 효과 관리
+    private readonly Dictionary<object, float> slowEffects
+        = new Dictionary<object, float>();
+
+    private float baseMoveSpeed;
+
     public Status CurrentStatus
     {
         get => currentStatus;
         set
         {
             currentStatus = value;
-
             switch (currentStatus)
             {
                 case Status.Idle:
@@ -93,13 +102,19 @@ public class Enemy : MonoBehaviour, IDamageable, IVisibleTarget
     {
         startingHealth = data.maxHealth;
         damage = data.damage;
-        agent.speed = data.moveSpeed;
+
+        baseMoveSpeed = data.moveSpeed;
+        UpdateMoveSpeed();
     }
 
     private void OnEnable()
     {
         IsDead = false;
         Health = startingHealth;
+
+        // 풀에서 재사용할 때 감속 초기화
+        slowEffects.Clear();
+        UpdateMoveSpeed();
 
         agent.enabled = true;
 
@@ -118,6 +133,10 @@ public class Enemy : MonoBehaviour, IDamageable, IVisibleTarget
 
     private void OnDisable()
     {
+        // 이전 감속 효과 초기화
+        slowEffects.Clear();
+        UpdateMoveSpeed();
+
         if (agent.isOnNavMesh)
         {
             agent.ResetPath();
@@ -157,7 +176,8 @@ public class Enemy : MonoBehaviour, IDamageable, IVisibleTarget
     private void UpdateAttack()
     {
         if (target == null ||
-           Vector3.Distance(transform.position, target.position) > attackDistance)
+           Vector3.Distance(transform.position, target.position)
+           > attackDistance)
         {
             CurrentStatus = Status.Trace;
             return;
@@ -167,14 +187,19 @@ public class Enemy : MonoBehaviour, IDamageable, IVisibleTarget
         {
             lastAttackTime = Time.time;
 
-            IDamageable damageable = target.GetComponent<IDamageable>();
+            IDamageable damageable =
+                target.GetComponent<IDamageable>();
 
             if (damageable != null)
             {
                 Vector3 hitNormal =
                     (transform.position - target.position).normalized;
 
-                damageable.OnDamage(damage, target.position, hitNormal);
+                damageable.OnDamage(
+                    damage,
+                    target.position,
+                    hitNormal
+                );
             }
         }
     }
@@ -182,14 +207,16 @@ public class Enemy : MonoBehaviour, IDamageable, IVisibleTarget
     private void UpdateTrace()
     {
         if (target != null &&
-           Vector3.Distance(transform.position, target.position) < attackDistance)
+           Vector3.Distance(transform.position, target.position)
+           < attackDistance)
         {
             CurrentStatus = Status.Attack;
             return;
         }
 
         if (target == null ||
-           Vector3.Distance(transform.position, target.position) > traceDistance)
+           Vector3.Distance(transform.position, target.position)
+           > traceDistance)
         {
             target = null;
             CurrentStatus = Status.Idle;
@@ -226,9 +253,8 @@ public class Enemy : MonoBehaviour, IDamageable, IVisibleTarget
         {
             return;
         }
-        Debug.Log($"피격 전 HP: {Health}, 받은 피해: {damage}");
+
         Health -= damage;
-        Debug.Log($"피격 후 HP: {Health}");
 
         if (Health <= 0f)
         {
@@ -240,5 +266,37 @@ public class Enemy : MonoBehaviour, IDamageable, IVisibleTarget
         {
             enemyAudioSource.PlayOneShot(hitClip);
         }
+    }
+
+
+    public void ApplySlow(object source, float multiplier)
+    {
+        if (IsDead || source == null)
+        {
+            return;
+        }
+
+        slowEffects[source] = Mathf.Clamp01(multiplier);
+        UpdateMoveSpeed();
+    }
+
+    public void RemoveSlow(object source)
+    {
+        if (slowEffects.Remove(source))
+        {
+            UpdateMoveSpeed();
+        }
+    }
+
+    private void UpdateMoveSpeed()
+    {
+        float multiplier = 1f;
+
+        foreach (float value in slowEffects.Values)
+        {
+            multiplier = Mathf.Min(multiplier, value);
+        }
+
+        agent.speed = baseMoveSpeed * multiplier;
     }
 }

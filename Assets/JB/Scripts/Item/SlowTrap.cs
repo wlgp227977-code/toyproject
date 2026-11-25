@@ -81,23 +81,23 @@ public class SlowTrap : InstallableItem
 
     private void OnCollisionEnter(Collision collision)
     {
-        if(!isThrown)
+        if (!isThrown)
         {
             return;
         }
 
         int layer = collision.gameObject.layer;
 
-        if((groundLayers.value & (1 << layer)) == 0)
+        if ((groundLayers.value & (1 << layer)) == 0)
         {
             return;
         }
 
-        for(int i = 0; i < collision.contactCount; i++)
+        for (int i = 0; i < collision.contactCount; i++)
         {
             ContactPoint contact = collision.GetContact(i);
 
-            if(contact.normal.y > 0.6f)
+            if (contact.normal.y > 0.6f)
             {
                 Deploy(contact.point);
                 return;
@@ -132,7 +132,7 @@ public class SlowTrap : InstallableItem
         float width = left + right;
         float depth = forward + back;
 
-        if(width < 0.5f || depth < 0.5f)
+        if (width < 0.5f || depth < 0.5f)
         {
             gameObject.SetActive(false);
             return;
@@ -157,7 +157,7 @@ public class SlowTrap : InstallableItem
     {
         float maxDistance = maxSize * 0.5f;
 
-        if(Physics.Raycast(
+        if (Physics.Raycast(
             origin,
             direction,
             out RaycastHit hit,
@@ -171,26 +171,28 @@ public class SlowTrap : InstallableItem
         return maxDistance;
     }
 
+
     private void OnTriggerEnter(Collider other)
     {
-        if(!isDeployed)
+
+        if (!isDeployed)
         {
             return;
         }
 
-        if((enemyLayers.value & (1 << other.gameObject.layer)) == 0)
+        if ((enemyLayers.value & (1 << other.gameObject.layer)) == 0)
         {
             return;
         }
 
-        if(colliders.ContainsKey(other))
+        if (colliders.ContainsKey(other))
         {
             return;
         }
 
         Enemy enemy = other.GetComponentInParent<Enemy>();
 
-        if(enemy == null || enemy.IsDead)
+        if (enemy == null || enemy.IsDead)
         {
             return;
         }
@@ -198,14 +200,14 @@ public class SlowTrap : InstallableItem
         ISlowable slowable =
             other.GetComponentInParent<ISlowable>();
 
-        if(slowable == null)
+        if (slowable == null)
         {
             return;
         }
 
         colliders.Add(other, slowable);
 
-        if(targets.TryGetValue(slowable, out int count))
+        if (targets.TryGetValue(slowable, out int count))
         {
             targets[slowable] = count + 1;
         }
@@ -216,21 +218,22 @@ public class SlowTrap : InstallableItem
         }
     }
 
+
     private void OnTriggerExit(Collider other)
     {
-        if(!colliders.TryGetValue(other, out ISlowable slowable))
+        if (!colliders.TryGetValue(other, out ISlowable slowable))
         {
             return;
         }
 
         colliders.Remove(other);
 
-        if(!targets.TryGetValue(slowable, out int count))
+        if (!targets.TryGetValue(slowable, out int count))
         {
             return;
         }
 
-        if(count > 1)
+        if (count > 1)
         {
             targets[slowable] = count - 1;
         }
@@ -238,7 +241,7 @@ public class SlowTrap : InstallableItem
         {
             targets.Remove(slowable);
 
-            if(slowable is MonoBehaviour behaviour &&
+            if (slowable is MonoBehaviour behaviour &&
                behaviour == null)
             {
                 return;
@@ -250,7 +253,7 @@ public class SlowTrap : InstallableItem
 
     public override void Retrieve()
     {
-        if(!CanRetrieve)
+        if (!CanRetrieve)
         {
             return;
         }
@@ -263,9 +266,9 @@ public class SlowTrap : InstallableItem
 
     private void ClearSlow()
     {
-        foreach(ISlowable slowable in targets.Keys)
+        foreach (ISlowable slowable in targets.Keys)
         {
-            if(slowable is MonoBehaviour behaviour &&
+            if (slowable is MonoBehaviour behaviour &&
                behaviour == null)
             {
                 continue;
