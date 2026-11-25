@@ -103,6 +103,7 @@ GameObject:
   - component: {fileID: 8527863578017640282}
   - component: {fileID: 7418221673878819132}
   - component: {fileID: 2752922525992546960}
+  - component: {fileID: 9046803329061616076}
   - component: {fileID: 9088298089243877560}
   m_Layer: 3
   m_Name: Player
@@ -206,6 +207,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   moveSpeed: 5
   sprintSpeed: 8
+--- !u!114 &9046803329061616076
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2447481869065518984}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30f9dcb15459ce346a9957bf901583dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerLook
+  mouseSensitivity: 2
+  lookPivot: {fileID: 0}
 --- !u!114 &9088298089243877560
 MonoBehaviour:
   m_ObjectHideFlags: 0
