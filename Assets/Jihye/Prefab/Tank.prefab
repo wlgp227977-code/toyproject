@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 7195091075311075198}
   - component: {fileID: 7529164322973874176}
   - component: {fileID: 5568223010383187850}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Tank
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -221,7 +221,7 @@ GameObject:
   - component: {fileID: 7385114928240430782}
   - component: {fileID: 7304657227847544800}
   - component: {fileID: 590613660068772152}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}

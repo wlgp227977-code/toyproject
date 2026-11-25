@@ -103,7 +103,7 @@ GameObject:
   - component: {fileID: 8527863578017640282}
   - component: {fileID: 7418221673878819132}
   - component: {fileID: 2752922525992546960}
-  - component: {fileID: 6340003436913718074}
+  - component: {fileID: 9046803329061616076}
   - component: {fileID: 9088298089243877560}
   m_Layer: 3
   m_Name: Player
@@ -189,7 +189,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 2447481869065518984}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 407d60c86a8c4fd4aac238aa4a14f997, type: 3}
+  m_Script: {fileID: 11500000, guid: 3ec993bed9d4dd64bb761765fa97c574, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   sprintMode: 0
@@ -202,12 +202,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 2447481869065518984}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 903275d9099a2f34ca2c83dc231200b9, type: 3}
+  m_Script: {fileID: 11500000, guid: 80f68269a2e56504992ea08715a9a916, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   moveSpeed: 5
   sprintSpeed: 8
---- !u!114 &6340003436913718074
+--- !u!114 &9046803329061616076
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -216,10 +216,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 2447481869065518984}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 567661df26574de3b235c355e3466a55, type: 3}
+  m_Script: {fileID: 11500000, guid: 30f9dcb15459ce346a9957bf901583dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLook
   mouseSensitivity: 2
+  lookPivot: {fileID: 5267662248146149981}
 --- !u!114 &9088298089243877560
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -232,9 +233,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 624d112cb4ce79f4aa93babf4ea5e30d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UsingItems
+  checkpointMarine: {fileID: 0}
   grenadeKey: 103
   installKey: 99
   retrieveKey: 118
+  spikeTrapKey: 52
   wallPrefab: {fileID: 5642958679359075828, guid: fab6f88ce931124468876c00da4ee113, type: 3}
   installDistance: 2
   retrieveDistance: 2
@@ -245,6 +248,9 @@ MonoBehaviour:
   grenadeSpawnPoint: {fileID: 3455431316553131743}
   throwSpeed: 8
   throwAngle: 30
+  spikeTrapPrefab: {fileID: 5224364671548362981, guid: 71fd9faef859e7e4ca89090a4b06fb01, type: 3}
+  spikeThrowSpeed: 8
+  spikeThrowAngle: 30
 --- !u!1 &3725468098646328065
 GameObject:
   m_ObjectHideFlags: 0
