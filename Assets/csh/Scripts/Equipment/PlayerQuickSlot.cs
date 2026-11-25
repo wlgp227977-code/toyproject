@@ -12,6 +12,7 @@ public sealed class PlayerQuickSlot : MonoBehaviour
     private readonly InventoryEntry[] remembered = new InventoryEntry[5];
     private InventoryEntry lastWeapon;
     private bool inputEnabled = true;
+    public bool IsInputEnabled => inputEnabled && isActiveAndEnabled && Time.timeScale > 0f;
     private void Awake()
     {
         inventory = GetComponent<PlayerInventory>(); barricades = GetComponent<PlayerBarricadeInventory>();
