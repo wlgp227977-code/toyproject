@@ -12,7 +12,7 @@ EditorBuildSettings:
     path: Assets/csh/Equipment Scene.unity
     guid: e1d534604b48045418bfc03724c050d6
   - enabled: 1
-    path: Assets/csh/Test.unity
-    guid: f112c07ca2252d54a8ddeffa69ba762d
+    path: Assets/Main/Main.unity
+    guid: 771ff343227a0ce45a7f079f101f76a1
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
