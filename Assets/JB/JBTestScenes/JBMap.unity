@@ -757,12 +757,20 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: 64fdeb603c22f88438905060ef118c54, type: 2}
     - target: {fileID: 5958168326739777827, guid: 94d878374e964f645b56f401342979e2, type: 3}
+      propertyPath: startingItems.Array.data[1].quantity
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5958168326739777827, guid: 94d878374e964f645b56f401342979e2, type: 3}
       propertyPath: startingItems.Array.data[2].quantity
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5958168326739777827, guid: 94d878374e964f645b56f401342979e2, type: 3}
       propertyPath: startingItems.Array.data[1].loadedAmmo
-      value: 5
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5958168326739777827, guid: 94d878374e964f645b56f401342979e2, type: 3}
+      propertyPath: startingItems.Array.data[1].reserveAmmo
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
