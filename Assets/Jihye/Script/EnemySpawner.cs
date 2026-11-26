@@ -1,7 +1,7 @@
-
-using UnityEngine;
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
 {
@@ -10,68 +10,41 @@ public class EnemySpawner : MonoBehaviour
     public Transform[] spawnPoints;
 
     [Header("Spawn Settings")]
-    public int initialEnemyCount = 3;
+    public int initialEnemyPerPoint = 3;     // 각 스폰포인트마다 초기 스폰 수
 
     private readonly List<Enemy> enemies = new List<Enemy>();
     private readonly List<Enemy> enemyPool = new List<Enemy>();
 
-    private int wave = 1;
-    private bool missionStarted = false;
-    private bool waveInProgress = false;
+    public int AliveCount => enemies.Count;
+    public event Action OnAliveChanged;      // 생성/사망 시마다 호출
 
-    private void Start()
-    {        
-        SpawnEnemies(initialEnemyCount);
+    // 시작 시: 모든 스폰포인트에서 정해진 수만큼 동시 스폰
+    public void SpawnInitial()
+    {
+        foreach (var point in spawnPoints)
+            for (int i = 0; i < initialEnemyPerPoint; i++)
+                CreateEnemy(point);
     }
 
-    private void Update()
-    {        
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            Debug.Log("스페이스바 입력 감지!");
-            StartMission();
-        }
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            Debug.Log("ESC 입력 감지!");
-            KillAllEnemies();            
-        }        
-        if (missionStarted && waveInProgress && enemies.Count == 0)
-        {
-            waveInProgress = false;
-            SpawnWave();
-        }
+    // 웨이브용: 랜덤 포인트에서 count마리
+    public void SpawnRandom(int count)
+    {
+        if (spawnPoints == null || spawnPoints.Length == 0) return;
+
+        for (int i = 0; i < count; i++)
+            CreateEnemy(spawnPoints[UnityEngine.Random.Range(0, spawnPoints.Length)]);
     }
-    private void KillAllEnemies()
+
+    // 미션 종료 시 GameManager가 호출
+    public void KillAll()
     {
         for (int i = enemies.Count - 1; i >= 0; i--)
-        {
             enemies[i].Die();
-        }
     }
 
-    private void SpawnWave()
+    private void CreateEnemy(Transform point)
     {
-        wave++;
-
-        int count = Mathf.RoundToInt(wave * 1.5f);       
-
-        SpawnEnemies(count);
-    }
-
-    private void SpawnEnemies(int count)
-    {        
-        for (int i = 0; i < count; i++)
-        {
-            Debug.Log($"{i + 1}번째 적 생성");
-            CreateEnemy();
-        }
-    }
-
-    private void CreateEnemy()
-    {
-        Transform point = spawnPoints[Random.Range(0, spawnPoints.Length)];
-        EnemyData data = enemyData[Random.Range(0, enemyData.Length)];
+        EnemyData data = enemyData[UnityEngine.Random.Range(0, enemyData.Length)];
 
         Enemy enemy;
 
@@ -81,8 +54,14 @@ public class EnemySpawner : MonoBehaviour
             enemy = Instantiate(prefab, point.position, point.rotation);
             enemy.gameObject.SetActive(false);
 
-            enemy.OnDead.AddListener(() => enemies.Remove(enemy));
-            enemy.OnDead.AddListener(() => StartCoroutine(CoReturnToPoolEnemy(enemy)));
+            enemy.OnDead.AddListener(() =>
+            {
+                if (enemies.Remove(enemy))               // 중복 사망 호출 방어
+                {
+                    OnAliveChanged?.Invoke();
+                    StartCoroutine(CoReturnToPoolEnemy(enemy));
+                }
+            });
         }
         else
         {
@@ -96,17 +75,16 @@ public class EnemySpawner : MonoBehaviour
         enemy.gameObject.SetActive(true);
 
         enemies.Add(enemy);
+        OnAliveChanged?.Invoke();
     }
+
     private Enemy GetRandomEnemyPrefab()
     {
-        int randomValue = Random.Range(0, 100);
+        int randomValue = UnityEngine.Random.Range(0, 100);
 
-        if (randomValue < 60)
-            return enemyPrefab[0]; // Normal
-        else if (randomValue < 80)
-            return enemyPrefab[1]; // Tank
-        else
-            return enemyPrefab[2]; // Speeder
+        if (randomValue < 60) return enemyPrefab[0];      // Normal
+        else if (randomValue < 80) return enemyPrefab[1]; // Tank
+        else return enemyPrefab[2];                       // Speeder
     }
 
     private IEnumerator CoReturnToPoolEnemy(Enemy enemy)
@@ -114,28 +92,6 @@ public class EnemySpawner : MonoBehaviour
         yield return new WaitForSeconds(5f);
 
         enemy.gameObject.SetActive(false);
-        enemyPool.Add(enemy);
-    }
-
-    // 미션 시작 시 외부에서 호출
-    public void StartMission()
-    {
-         Debug.Log("미션 시작 함수 호출!");
-        if (missionStarted)
-            return;
-
-        missionStarted = true;       
-        
-        SpawnWave();
-    }
-
-    public void OnEndGame()
-    {
-        missionStarted = false;
-
-        for (int i = enemies.Count - 1; i >= 0; i--)
-        {
-            enemies[i].Die();
-        }
+        if (!enemyPool.Contains(enemy)) enemyPool.Add(enemy);
     }
 }
