@@ -2,9 +2,9 @@ using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public enum MissionSessionState { Briefing, Playing, Paused }
+public enum MissionSessionState { Briefing, Playing, Paused, Success, Failed }
 
-// Scene-local authority for mission menu state; never persisted between scenes.
+// GameManager owns objective progression. This scene-local controller owns input and menus.
 [DisallowMultipleComponent]
 [DefaultExecutionOrder(-1000)]
 public sealed class MissionSessionController : MonoBehaviour
@@ -14,6 +14,9 @@ public sealed class MissionSessionController : MonoBehaviour
     [SerializeField] private PlayerController playerController;
     [SerializeField] private PlayerQuickSlot quickSlot;
     [SerializeField] private PlayerInteractor interactor;
+    [Header("Existing mission manager")]
+    [SerializeField] private GameManager gameManager;
+    [SerializeField] private PlayerHealth health;
     [Header("Shared settings menu (mission instance)")]
     [SerializeField] private SettingsMenu settingsMenu;
     [Header("Scene navigation")]
@@ -25,6 +28,7 @@ public sealed class MissionSessionController : MonoBehaviour
     public SettingsMenu Settings => settingsMenu;
     public bool IsSettingsOpen => settingsMenu != null && settingsMenu.IsOpen;
     public bool IsTransitioning { get; private set; }
+    public bool IsFinished => State == MissionSessionState.Success || State == MissionSessionState.Failed;
     public bool IsPlaying => State == MissionSessionState.Playing && !IsTransitioning;
     public event Action<MissionSessionState> StateChanged;
     private int resumeFrame = -1;
@@ -33,13 +37,29 @@ public sealed class MissionSessionController : MonoBehaviour
     private void Awake()
     {
         ResolvePlayer();
+        if (gameManager == null) gameManager = FindFirstObjectByType<GameManager>();
+        if (gameManager == null) Debug.LogError("MissionSession: assign the existing GameManager.", this);
+        if (health == null) Debug.LogError("MissionSession: assign PlayerHealth.", this);
         // Freeze before any gameplay Start methods (e.g. enemy spawners).
         ApplyState();
+    }
+    private void OnEnable()
+    {
+        if (gameManager != null && gameManager.onStateChanged != null)
+            gameManager.onStateChanged.AddListener(OnMissionStateChanged);
+        if (health != null) health.Died += OnPlayerDied;
+    }
+    private void OnDisable()
+    {
+        if (gameManager != null && gameManager.onStateChanged != null)
+            gameManager.onStateChanged.RemoveListener(OnMissionStateChanged);
+        if (health != null) health.Died -= OnPlayerDied;
     }
     private void Start()
     {
         // Repeat after all player Awake methods have initialized their dependencies.
         ApplyState();
+        SyncMissionState();
     }
     private void ResolvePlayer()
     {
@@ -48,6 +68,7 @@ public sealed class MissionSessionController : MonoBehaviour
             if (playerController == null) playerController = playerRoot.GetComponentInChildren<PlayerController>(true);
             if (quickSlot == null) quickSlot = playerRoot.GetComponentInChildren<PlayerQuickSlot>(true);
             if (interactor == null) interactor = playerRoot.GetComponentInChildren<PlayerInteractor>(true);
+            if (health == null) health = playerRoot.GetComponentInChildren<PlayerHealth>(true);
         }
         if (playerController == null || quickSlot == null || interactor == null)
             Debug.LogError("MissionSession: assign PlayerRoot / PlayerController / PlayerQuickSlot / PlayerInteractor.", this);
@@ -55,6 +76,10 @@ public sealed class MissionSessionController : MonoBehaviour
     private void Update()
     {
         if (IsTransitioning) return;
+        // Covers initially-zero health and any missed event (e.g. disabled controller).
+        if (!IsFinished && health != null && health.IsDead) OnPlayerDied();
+        SyncMissionState();
+        if (IsFinished) return;
         // Ignore the menu interaction frame; latch any held fire before restoring input.
         if (IsPlaying && !inputReleased && Time.frameCount > resumeFrame)
         {
@@ -78,7 +103,38 @@ public sealed class MissionSessionController : MonoBehaviour
     }
     public void BeginMission()
     {
-        if (!IsTransitioning && State == MissionSessionState.Briefing) ChangeState(MissionSessionState.Playing);
+        if (IsTransitioning || State != MissionSessionState.Briefing || gameManager == null) return;
+        if (health != null && health.IsDead) { OnPlayerDied(); return; }
+        gameManager.StartMission();
+        SyncMissionState();
+    }
+    private void OnPlayerDied()
+    {
+        if (IsTransitioning || IsFinished || gameManager == null) return;
+        gameManager.OnPlayerDied();
+        SyncMissionState();
+    }
+    private void SyncMissionState()
+    {
+        if (gameManager != null) OnMissionStateChanged(gameManager.State);
+    }
+    private void OnMissionStateChanged(GameManager.MissionState state)
+    {
+        if (IsTransitioning || IsFinished) return;
+        switch (state)
+        {
+            case GameManager.MissionState.Capture:
+            case GameManager.MissionState.Extract:
+                // A change of objective must not resume a paused game.
+                if (State == MissionSessionState.Briefing) ChangeState(MissionSessionState.Playing);
+                break;
+            case GameManager.MissionState.Success:
+                ChangeState(MissionSessionState.Success);
+                break;
+            case GameManager.MissionState.Failed:
+                ChangeState(MissionSessionState.Failed);
+                break;
+        }
     }
     public void Pause()
     {
@@ -96,7 +152,9 @@ public sealed class MissionSessionController : MonoBehaviour
     }
     private void ChangeState(MissionSessionState next)
     {
+        if (State == next) return;
         State = next;
+        if (IsFinished && IsSettingsOpen) settingsMenu.Close();
         ApplyState();
         StateChanged?.Invoke(State);
     }
@@ -126,7 +184,7 @@ public sealed class MissionSessionController : MonoBehaviour
     }
     public void RestartMission()
     {
-        if (State != MissionSessionState.Paused || IsTransitioning || IsSettingsOpen) return;
+        if ((!IsFinished && State != MissionSessionState.Paused) || IsTransitioning || IsSettingsOpen) return;
         int index = SceneManager.GetActiveScene().buildIndex;
         if (index < 0 || !Application.CanStreamedLevelBeLoaded(index))
         { Debug.LogError("MissionSession: current scene is not in Build Profiles Scene List.", this); return; }
@@ -134,11 +192,11 @@ public sealed class MissionSessionController : MonoBehaviour
     }
     public void ReturnToMainMenu()
     {
-        if (State == MissionSessionState.Paused && !IsTransitioning && !IsSettingsOpen) Navigate(mainMenuSceneName);
+        if ((IsFinished || State == MissionSessionState.Paused) && !IsTransitioning && !IsSettingsOpen) Navigate(mainMenuSceneName);
     }
     public void QuitGame()
     {
-        if (State == MissionSessionState.Paused && !IsTransitioning && !IsSettingsOpen) { GameSettings.Save(); Application.Quit(); }
+        if ((IsFinished || State == MissionSessionState.Paused) && !IsTransitioning && !IsSettingsOpen) { GameSettings.Save(); Application.Quit(); }
     }
     private void Navigate(string sceneName)
     {
