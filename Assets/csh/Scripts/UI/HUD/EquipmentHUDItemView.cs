@@ -42,18 +42,26 @@ public sealed class EquipmentHUDItemView : MonoBehaviour
                 amountText.text = $"×{stock.Count}";
             amountText.color = tint;
         }
-        if (selectedIndicator != null && selectedIndicator != gameObject)
+        if (CanToggleIndicator())
             selectedIndicator.SetActive(available && ReferenceEquals(stock, current));
         if (!gameObject.activeSelf) gameObject.SetActive(true);
     }
+
+    private bool CanToggleIndicator() => selectedIndicator != null &&
+        selectedIndicator != gameObject && selectedIndicator.transform.IsChildOf(transform);
 
     public void Hide()
     {
         if (iconImage != null) { iconImage.sprite = null; iconImage.enabled = false; }
         if (nameText != null) nameText.text = string.Empty;
-        if (amountText != null) amountText.text = string.Empty;
-        if (selectedIndicator != null && selectedIndicator != gameObject)
+        if (amountText != null)
+        {
+            amountText.text = "--";
+            amountText.color = depletedColor;
+        }
+        if (CanToggleIndicator())
             selectedIndicator.SetActive(false);
-        if (gameObject.activeSelf) gameObject.SetActive(false);
+        // Fixed slots stay active even when no stock is assigned.
+        if (!gameObject.activeSelf) gameObject.SetActive(true);
     }
 }

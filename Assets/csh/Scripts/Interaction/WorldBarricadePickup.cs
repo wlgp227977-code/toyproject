@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public sealed class WorldBarricadePickup : MonoBehaviour, IInteractable
+public sealed class WorldBarricadePickup : MonoBehaviour, IInteractable, IInteractionBlockReason
 {
     [SerializeField] private BarricadeData barricadeData;
     [SerializeField, Min(1)] private int quantity = 1;
@@ -10,6 +10,14 @@ public sealed class WorldBarricadePickup : MonoBehaviour, IInteractable
     {
         var inv = interactor.GetComponentInParent<PlayerBarricadeInventory>();
         return isActiveAndEnabled && !picked && inv != null && inv.CanAdd(barricadeData, quantity);
+    }
+    public string GetBlockReason(PlayerInteractor interactor)
+    {
+        if (interactor == null || !isActiveAndEnabled || picked || barricadeData == null) return string.Empty;
+        var inv = interactor.GetComponentInParent<PlayerBarricadeInventory>();
+        if (inv == null || quantity <= 0) return string.Empty;
+        if (inv.Data != barricadeData) return "해당 방벽을 보관할 수 없습니다";
+        return inv.CanAdd(barricadeData, quantity) ? string.Empty : "방벽 보유 한도를 초과합니다";
     }
     public void Interact(PlayerInteractor interactor)
     {

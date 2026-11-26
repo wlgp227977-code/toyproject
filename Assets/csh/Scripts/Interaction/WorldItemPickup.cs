@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public sealed class WorldItemPickup : MonoBehaviour, IInteractable
+public sealed class WorldItemPickup : MonoBehaviour, IInteractable, IInteractionBlockReason
 {
     [SerializeField] private ItemData itemData;
     [SerializeField, Min(1)] private int quantity = 1;
@@ -12,6 +12,13 @@ public sealed class WorldItemPickup : MonoBehaviour, IInteractable
     {
         var inv = interactor.GetComponentInParent<PlayerInventory>();
         return isActiveAndEnabled && !picked && inv != null && inv.CanAddItem(itemData, quantity);
+    }
+    public string GetBlockReason(PlayerInteractor interactor)
+    {
+        if (interactor == null || !isActiveAndEnabled || picked || itemData == null) return string.Empty;
+        var inv = interactor.GetComponentInParent<PlayerInventory>();
+        if (inv == null || quantity <= 0 || quantity > itemData.MaxStack) return string.Empty;
+        return inv.CanAddItem(itemData, quantity) ? string.Empty : "해당 종류 아이템 공간이 부족합니다";
     }
     public void Interact(PlayerInteractor interactor)
     {

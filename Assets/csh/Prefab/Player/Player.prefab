@@ -215,7 +215,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4288817291285214189}
+  - {fileID: 3671462296024627411}
   m_Father: {fileID: 1941095701842600214}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2375553508852667777
@@ -249,6 +249,38 @@ Transform:
   m_Children:
   - {fileID: 4574663290746373341}
   m_Father: {fileID: 4430315573623727222}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2612210705964539990
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3671462296024627411}
+  m_Layer: 3
+  m_Name: EquipPosePivot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3671462296024627411
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2612210705964539990}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4288817291285214189}
+  m_Father: {fileID: 90091682471306140}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2850020738291488475
 GameObject:
@@ -376,7 +408,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8088583585082682068}
-  m_Father: {fileID: 90091682471306140}
+  m_Father: {fileID: 3671462296024627411}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4221202657693008448
 GameObject:
@@ -455,6 +487,7 @@ GameObject:
   - component: {fileID: 2694966668531408964}
   - component: {fileID: 8843390639852378463}
   - component: {fileID: 1220291957764067059}
+  - component: {fileID: 6465637811470339453}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -625,15 +658,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
   throwableTypeCapacity: 3
-  startingItems:
-  - data: {fileID: 11400000, guid: 84f95d976649e9a4a949a8a42a7654e0, type: 2}
-    quantity: 1
-    loadedAmmo: 30
-    reserveAmmo: 60
-  - data: {fileID: 11400000, guid: 64fdeb603c22f88438905060ef118c54, type: 2}
-    quantity: 1
-    loadedAmmo: 0
-    reserveAmmo: 0
+  startingItems: []
 --- !u!114 &2353520772734323519
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -908,6 +933,7 @@ MonoBehaviour:
   gameplayAim: {fileID: 3804083534373441856}
   adsPivot: {fileID: 4288817291285214189}
   visualRecoilPivot: {fileID: 8088583585082682068}
+  requireNewPressAfterWall: 1
 --- !u!114 &4484593089839621839
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -924,13 +950,14 @@ MonoBehaviour:
   collisionPivot: {fileID: 4574663290746373341}
   obstructionMask:
     serializedVersion: 2
-    m_Bits: 129
+    m_Bits: 1
   probeRadius: 0.04
   wallClearance: 0.03
   anticipation: 0.08
   maxRetraction: 0.55
   retractSpeed: 4
   returnSpeed: 2
+  adsRetractionThreshold: 0.005
   allowMuzzleFallback: 1
   primaryFallbackReach: 0.65
   secondaryFallbackReach: 0.35
@@ -1104,6 +1131,29 @@ MonoBehaviour:
   returnStart: 0.72
   seatPosition: {x: 0, y: 0.025, z: 0.015}
   seatRotation: {x: -4, y: 0, z: -2}
+--- !u!114 &6465637811470339453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4711636859253156324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63202bea790e4ff47b797d6e038edb56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EquipmentRaisePose
+  equipPosePivot: {fileID: 3671462296024627411}
+  weaponRaiseTime: 0.28
+  utilityRaiseTime: 0.22
+  blockUseDuringRaise: 1
+  animateFirstEquip: 1
+  weaponPosition: {x: 0.06, y: -0.24, z: -0.12}
+  weaponRotation: {x: 32, y: -10, z: 12}
+  utilityPosition: {x: 0.04, y: -0.2, z: -0.1}
+  utilityRotation: {x: 24, y: -8, z: 8}
+  settlePosition: {x: 0, y: 0.012, z: 0.008}
+  settleRotation: {x: -2, y: 0, z: -1}
 --- !u!1 &4819129368229293124
 GameObject:
   m_ObjectHideFlags: 0
@@ -1724,7 +1774,7 @@ Camera:
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 85119
+    m_Bits: 85247
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0

@@ -10,22 +10,31 @@ public sealed class PlayerInteractor : MonoBehaviour
     private RaycastHit[] hits = new RaycastHit[16];
     private bool inputEnabled = true;
     public IInteractable CurrentTarget { get; private set; }
+    public string CurrentBlockedReason { get; private set; } = string.Empty;
+    public KeyCode InteractionKey => interactKey;
+    public bool IsInputEnabled => inputEnabled && isActiveAndEnabled && Time.timeScale > 0f;
+    public event Action<string> InteractionBlocked;
+    private void ClearTarget()
+    {
+        CurrentTarget = null;
+        CurrentBlockedReason = string.Empty;
+    }
     public string CurrentPrompt => CurrentTarget is MonoBehaviour b && b != null ? CurrentTarget.InteractionPrompt : string.Empty;
     private void Awake() { if (playerCamera == null) playerCamera = Camera.main; }
     public void SetInputEnabled(bool value)
     {
         inputEnabled = value;
-        if (!value) CurrentTarget = null;
+        if (!value) ClearTarget();
     }
     private void Update()
     {
-        if (!inputEnabled || Time.timeScale <= 0) { CurrentTarget = null; return; }
+        if (!IsInputEnabled) { ClearTarget(); return; }
         Detect();
         if (Input.GetKeyDown(interactKey)) TryInteract();
     }
     private void Detect()
     {
-        CurrentTarget = null;
+        ClearTarget();
         if (playerCamera == null) return;
         Ray ray = playerCamera.ViewportPointToRay(new Vector3(.5f,.5f,0));
         int count;
@@ -43,26 +52,36 @@ public sealed class PlayerInteractor : MonoBehaviour
             hits[i] = default;
             var collider = hit.collider;
             if (collider == null || collider.transform.IsChildOf(transform)) continue;
-            // Only a recoverable installed object's trigger may be selected. Other triggers
-            // (mission volumes, enemy sensors, etc.) neither block nor become targets.
-            IInteractable candidate = collider.isTrigger
-                ? collider.GetComponentInParent<InstallableRecovery>()
-                : collider.GetComponentInParent<IInteractable>();
-            bool usable = candidate is MonoBehaviour b && b != null && b.isActiveAndEnabled && candidate.CanInteract(this);
-            if (collider.isTrigger && !usable) continue;
+            // Only known pickup/recovery triggers participate. Mission/sensor triggers are ignored.
+            IInteractable candidate = collider.GetComponentInParent<IInteractable>();
+            if (collider.isTrigger)
+            {
+                candidate = collider.GetComponentInParent<InstallableRecovery>();
+                if (candidate == null) candidate = collider.GetComponentInParent<WorldItemPickup>();
+                if (candidate == null) candidate = collider.GetComponentInParent<WorldBarricadePickup>();
+            }
+            bool active = candidate is MonoBehaviour b && b != null && b.isActiveAndEnabled;
+            bool usable = active && candidate.CanInteract(this);
+            string blocked = !usable && active && candidate is IInteractionBlockReason reason
+                ? reason.GetBlockReason(this) : string.Empty;
+            if (collider.isTrigger && !usable && string.IsNullOrEmpty(blocked)) continue;
             bool solid = !collider.isTrigger;
             if (hit.distance > nearest || (hit.distance == nearest && nearestSolid)) continue;
             nearest = hit.distance;
             nearestSolid = solid;
             CurrentTarget = usable ? candidate : null;
+            CurrentBlockedReason = blocked ?? string.Empty;
         }
     }
     public void TryInteract()
     {
         if (!inputEnabled || !isActiveAndEnabled || Time.timeScale <= 0) return;
         Detect();
-        if (CurrentTarget is MonoBehaviour b && b != null && b.isActiveAndEnabled && CurrentTarget.CanInteract(this)) CurrentTarget.Interact(this);
+        if (CurrentTarget is MonoBehaviour b && b != null && b.isActiveAndEnabled && CurrentTarget.CanInteract(this))
+            CurrentTarget.Interact(this);
+        else if (!string.IsNullOrEmpty(CurrentBlockedReason))
+            InteractionBlocked?.Invoke(CurrentBlockedReason);
         Detect();
     }
-    private void OnDisable() => CurrentTarget = null;
+    private void OnDisable() => ClearTarget();
 }

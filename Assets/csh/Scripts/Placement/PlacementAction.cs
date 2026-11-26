@@ -20,9 +20,14 @@ public sealed class PlacementAction : MonoBehaviour, IEquipmentAction
         if (spawner == null) spawner = gameObject.AddComponent<InstallableSpawner>();
     }
     [SerializeField] private string lastPlacementStatus = "Ready";
+    public string LastPlacementStatus => lastPlacementStatus;
+    public bool HasPlacementEvaluation { get; private set; }
+    public bool CanPlace { get; private set; }
     public bool Supports(EquipmentData data) => data is IPlaceableData p && p.Placement != null;
     public void Tick(PlayerEquipment equipment, EquipmentInput input)
     {
+        HasPlacementEvaluation = false;
+        CanPlace = false;
         if (!(equipment.CurrentData is IPlaceableData data) || data.Placement == null) { lastPlacementStatus = "No Placement settings"; return; }
         var settings = data.Placement;
         yaw = Mathf.Repeat(yaw + Mathf.Sign(input.scroll) * (input.scroll == 0 ? 0 : rotationStep),360);
@@ -39,6 +44,8 @@ public sealed class PlacementAction : MonoBehaviour, IEquipmentAction
         bool hasPose = placement.Evaluate(settings, yaw, out Pose pose, out bool valid);
         string prefabError = spawner.GetValidationError(equipment.CurrentData, settings.deployedPrefab);
         valid &= prefabError == null;
+        HasPlacementEvaluation = true;
+        CanPlace = hasPose && valid;
         lastPlacementStatus = !hasPose ? placement.LastEvaluation
             : !valid ? (prefabError == null ? placement.LastEvaluation : prefabError + " | " + placement.LastEvaluation)
             : settings.previewPrefab == null ? "Ready (Preview Prefab missing; install possible)"
@@ -55,11 +62,14 @@ public sealed class PlacementAction : MonoBehaviour, IEquipmentAction
         EquipmentData selected = stock.Equipment;
         if (!spawner.TryInstall(selected, settings.deployedPrefab, pose, out var deployed))
         {
+            CanPlace = false;
             lastPlacementStatus = "Installation failed";
             return;
         }
-        if (!stock.TryConsume()) { deployed.gameObject.SetActive(false); return; }
+        if (!stock.TryConsume()) { CanPlace = false; lastPlacementStatus = "Stock consumption failed"; deployed.gameObject.SetActive(false); return; }
         InstallableRecovery.Bind(deployed, selected, equipment.transform);
+        HasPlacementEvaluation = false;
+        CanPlace = false;
         lastPlacementStatus = "Installed";
         Placed?.Invoke(selected, deployed.gameObject);
     }
@@ -76,6 +86,9 @@ public sealed class PlacementAction : MonoBehaviour, IEquipmentAction
     }
     public void Cancel()
     {
+        HasPlacementEvaluation = false;
+        CanPlace = false;
+        lastPlacementStatus = "Ready";
         if (preview != null) { preview.SetActive(false); Destroy(preview); }
         preview = null; renderers = null; lastMaterial = null; yaw = 0;
     }

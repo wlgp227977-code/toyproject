@@ -9,6 +9,10 @@ public sealed class WeaponADS : MonoBehaviour
     [SerializeField] private Transform gameplayAim;
     [SerializeField] private Transform adsPivot;
     [SerializeField] private Transform visualRecoilPivot;
+    [Header("Wall ADS behaviour")]
+    [SerializeField] private bool requireNewPressAfterWall = true;
+    private bool waitForAimRelease;
+    private EquipmentRaisePose raisePose;
     private PlayerEquipment equipment;
     private WeaponAmmoAction ammo;
     private PlayerQuickSlot quickSlot;
@@ -28,6 +32,7 @@ public sealed class WeaponADS : MonoBehaviour
         quickSlot = GetComponent<PlayerQuickSlot>();
         wallRetract = GetComponent<WeaponWallRetract>();
         constraint = GetComponent<WeaponActionConstraint>();
+        raisePose = GetComponent<EquipmentRaisePose>();
         if (playerCamera == null) playerCamera = GetComponentInChildren<Camera>(true);
         if (playerCamera == null) playerCamera = Camera.main;
         if (playerCamera == null || gameplayAim == null || adsPivot == null || adsPivot.parent == null)
@@ -36,10 +41,25 @@ public sealed class WeaponADS : MonoBehaviour
         restFov = playerCamera.fieldOfView;
         initialized = true;
     }
-    private void OnEnable() { equipment.Changed += Refresh; Refresh(); }
+    private void OnEnable()
+    {
+        equipment.Changed += Refresh;
+        if (wallRetract != null) wallRetract.ADSObstructed += OnWallObstructed;
+        waitForAimRelease = false;
+        Refresh();
+    }
+    private void OnWallObstructed()
+    {
+        // Wall evaluation runs after ADS LateUpdate. Clear the gameplay state immediately;
+        // the normal blend returns the visual pose and FOV smoothly on subsequent frames.
+        IsAiming = false;
+        if (requireNewPressAfterWall && Input.GetMouseButton(1)) waitForAimRelease = true;
+    }
     private void OnDisable()
     {
         if (equipment != null) equipment.Changed -= Refresh;
+        if (wallRetract != null) wallRetract.ADSObstructed -= OnWallObstructed;
+        waitForAimRelease = false;
         if (!initialized) return;
         IsAiming = false; Blend = 0;
         if (adsPivot != null) adsPivot.localPosition = restPosition;
@@ -73,7 +93,14 @@ public sealed class WeaponADS : MonoBehaviour
     {
         WeaponData data = equipment.CurrentData as WeaponData;
         bool input = quickSlot == null ? Time.timeScale > 0 : quickSlot.IsInputEnabled;
-        IsAiming = data != null && input && !ammo.IsReloading && (constraint == null || !constraint.isActiveAndEnabled || constraint.CanAim) && Input.GetMouseButton(1);
+        bool held = Input.GetMouseButton(1);
+        bool wallBlocked = wallRetract != null && wallRetract.BlocksADS;
+        if (!held || !requireNewPressAfterWall) waitForAimRelease = false;
+        else if (wallBlocked) waitForAimRelease = true;
+        bool raising = raisePose != null && raisePose.IsRaising;
+        IsAiming = data != null && input && !ammo.IsReloading && !wallBlocked &&
+            !raising && !waitForAimRelease &&
+            (constraint == null || !constraint.isActiveAndEnabled || constraint.CanAim) && held;
         float speed = data != null ? Mathf.Max(.01f, data.adsSpeed) : 10f;
         Blend = Mathf.MoveTowards(Blend, IsAiming ? 1f : 0f, speed * Time.deltaTime);
         float desired = data != null ? Mathf.Lerp(restFov, Mathf.Clamp(data.adsFOV, 1, 179), Blend) : restFov;

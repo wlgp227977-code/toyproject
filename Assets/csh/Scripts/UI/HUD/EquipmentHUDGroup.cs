@@ -29,9 +29,12 @@ public sealed class EquipmentHUDGroup : MonoBehaviour
         if (existingRows == null) return;
         foreach (var candidate in existingRows)
         {
-            if (candidate == null || candidate.gameObject == gameObject) continue;
+            if (candidate == null) continue;
             if (row == null) row = candidate;
-            else if (candidate != row) candidate.Hide();
+            else if (candidate != row && candidate.gameObject != gameObject &&
+                candidate.transform.IsChildOf(transform) &&
+                !row.transform.IsChildOf(candidate.transform))
+                candidate.gameObject.SetActive(false);
         }
     }
 
@@ -70,12 +73,15 @@ public sealed class EquipmentHUDGroup : MonoBehaviour
         }
         else remembered = null;
 
-        bool visible = display != null && display.Equipment != null && EnsureRow();
+        bool hasRow = EnsureRow();
+        bool visible = hasRow && display != null && display.Equipment != null;
         if (visible) row.Show(display, current);
         else if (row != null) row.Hide();
 
         if (emptyIndicator != null && emptyIndicator != gameObject &&
-            (row == null || emptyIndicator != row.gameObject))
+            emptyIndicator.transform.IsChildOf(transform) &&
+            (row == null || (emptyIndicator != row.gameObject &&
+                !row.transform.IsChildOf(emptyIndicator.transform))))
             emptyIndicator.SetActive(!visible);
     }
 
