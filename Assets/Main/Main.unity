@@ -314,6 +314,26 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!114 &104743266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6000000027}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
+  m_SerializedVersion: 0
+  m_OverrideArea: 1
+  m_Area: 1
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 0
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
 --- !u!114 &118610910
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -578,6 +598,26 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!114 &504234910
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6000000017}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
+  m_SerializedVersion: 0
+  m_OverrideArea: 1
+  m_Area: 1
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 0
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
 --- !u!114 &518425813
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -707,6 +747,22 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!208 &653055054
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6000003486}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 1.6, y: 2.1, z: 0.11}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 0
+  m_Center: {x: 0, y: 2.1, z: 0}
+  m_TimeToStationary: 0.5
 --- !u!114 &659651885
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -865,6 +921,22 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!208 &903243130
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6000003022}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 1.6, y: 2.1, z: 0.11}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 0
+  m_Center: {x: 0, y: 2.1, z: 0}
+  m_TimeToStationary: 0.5
 --- !u!1 &926039721
 GameObject:
   m_ObjectHideFlags: 0
@@ -1019,6 +1091,22 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!208 &968808488
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6000001932}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 1.6, y: 2.1, z: 0.11}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 0
+  m_Center: {x: 0, y: 2.1, z: 0}
+  m_TimeToStationary: 0.5
 --- !u!114 &982234141
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1481,6 +1569,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3441555136259662882, guid: 1cc87fe782e745a4f8d01a79762730bc, type: 3}
+      propertyPath: m_CullingMask.m_Bits
+      value: 85247
+      objectReference: {fileID: 0}
     - target: {fileID: 4711636859253156324, guid: 1cc87fe782e745a4f8d01a79762730bc, type: 3}
       propertyPath: m_Name
       value: Player 1
@@ -1523,6 +1615,7 @@ MonoBehaviour:
   captureZone: {fileID: 1949724710}
   extractZone: {fileID: 926039722}
   extractMarker: {fileID: 0}
+  startMissionOnPlay: 1
   captureDuration: 24
   totalWaves: 5
   firstWaveCount: 4
@@ -1562,6 +1655,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!208 &1413968599
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6000003830}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 1.6, y: 2.1, z: 0.11}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 0
+  m_Center: {x: 0, y: 2.1, z: 0}
+  m_TimeToStationary: 0.5
 --- !u!114 &1437490576
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1591,6 +1700,22 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!208 &1442892277
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6000002885}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 1.6, y: 2.1, z: 0.11}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 0
+  m_Center: {x: 0, y: 2.1, z: 0}
+  m_TimeToStationary: 0.5
 --- !u!114 &1455346932
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1762,6 +1887,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestructibleWall
   maxHealth: 20
+--- !u!114 &1727418457
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6000003985}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
+  m_SerializedVersion: 0
+  m_OverrideArea: 1
+  m_Area: 1
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 0
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
 --- !u!114 &1749318543
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2071,6 +2216,54 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1990893250}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!208 &2041591285
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6000001614}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 1.6, y: 2.1, z: 0.11}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 0
+  m_Center: {x: 0, y: 2.1, z: 0}
+  m_TimeToStationary: 0.5
+--- !u!114 &2144039436
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6000000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshSurface
+  m_SerializedVersion: 0
+  m_AgentTypeID: 0
+  m_CollectObjects: 2
+  m_Size: {x: 10, y: 10, z: 10}
+  m_Center: {x: 0, y: 2, z: 0}
+  m_LayerMask:
+    serializedVersion: 2
+    m_Bits: 1025
+  m_UseGeometry: 1
+  m_DefaultArea: 0
+  m_GenerateLinks: 0
+  m_IgnoreNavMeshAgent: 1
+  m_IgnoreNavMeshObstacle: 1
+  m_OverrideTileSize: 0
+  m_TileSize: 256
+  m_OverrideVoxelSize: 1
+  m_VoxelSize: 0.125
+  m_MinRegionArea: 2
+  m_NavMeshData: {fileID: 23800000, guid: d5de3e7585ae7a2449959c846af7056d, type: 2}
+  m_BuildHeightMesh: 1
 --- !u!1 &6000000001
 GameObject:
   m_ObjectHideFlags: 0
@@ -2080,6 +2273,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6000000002}
+  - component: {fileID: 2144039436}
   m_Layer: 0
   m_Name: JBMap
   m_TagString: Untagged
@@ -2400,6 +2594,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6000000018}
+  - component: {fileID: 504234910}
   m_Layer: 0
   m_Name: Props
   m_TagString: Untagged
@@ -2611,6 +2806,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6000000028}
+  - component: {fileID: 104743266}
   m_Layer: 0
   m_Name: Props
   m_TagString: Untagged
@@ -47211,6 +47407,7 @@ GameObject:
   - component: {fileID: 6000001615}
   - component: {fileID: 6000001616}
   - component: {fileID: 1525434596}
+  - component: {fileID: 2041591285}
   m_Layer: 0
   m_Name: DestructibleWall_01
   m_TagString: Untagged
@@ -55898,6 +56095,7 @@ GameObject:
   - component: {fileID: 6000001933}
   - component: {fileID: 6000001934}
   - component: {fileID: 1209388036}
+  - component: {fileID: 968808488}
   m_Layer: 0
   m_Name: DestructibleWall_02
   m_TagString: Untagged
@@ -80163,6 +80361,7 @@ GameObject:
   - component: {fileID: 6000002886}
   - component: {fileID: 6000002887}
   - component: {fileID: 518425813}
+  - component: {fileID: 1442892277}
   m_Layer: 0
   m_Name: DestructibleWall_03
   m_TagString: Untagged
@@ -83948,6 +84147,7 @@ GameObject:
   - component: {fileID: 6000003023}
   - component: {fileID: 6000003024}
   - component: {fileID: 722814830}
+  - component: {fileID: 903243130}
   m_Layer: 0
   m_Name: DestructibleWall_04
   m_TagString: Untagged
@@ -96598,6 +96798,7 @@ GameObject:
   - component: {fileID: 6000003487}
   - component: {fileID: 6000003488}
   - component: {fileID: 1281082884}
+  - component: {fileID: 653055054}
   m_Layer: 0
   m_Name: DestructibleWall_05
   m_TagString: Untagged
@@ -105954,6 +106155,7 @@ GameObject:
   - component: {fileID: 6000003831}
   - component: {fileID: 6000003832}
   - component: {fileID: 1666625147}
+  - component: {fileID: 1413968599}
   m_Layer: 0
   m_Name: DestructibleWall_06
   m_TagString: Untagged
@@ -110268,6 +110470,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6000003986}
+  - component: {fileID: 1727418457}
   m_Layer: 0
   m_Name: Weather Envelope
   m_TagString: Untagged
