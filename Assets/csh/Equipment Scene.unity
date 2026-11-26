@@ -3683,7 +3683,7 @@ MonoBehaviour:
   backButton: {fileID: 1625032100}
   nextButton: {fileID: 284064997}
   startSceneName: Edit Scene
-  playSceneName: Test
+  playSceneName: Main
   loadout: {fileID: 541462976}
 --- !u!1 &991850573
 GameObject:
