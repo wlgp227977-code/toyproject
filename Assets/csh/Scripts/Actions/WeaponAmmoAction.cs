@@ -4,6 +4,7 @@ using UnityEngine;
 public sealed class WeaponAmmoAction : MonoBehaviour, IEquipmentAction
 {
     [SerializeField] private MonoBehaviour shotResolver;
+    private WeaponActionConstraint constraint;
     private float nextShotTime;
     private InventoryEntry reloading;
     private float reloadEnds;
@@ -17,6 +18,7 @@ public sealed class WeaponAmmoAction : MonoBehaviour, IEquipmentAction
 
     private void Awake()
     {
+        constraint = GetComponent<WeaponActionConstraint>();
         if (!(shotResolver is IWeaponShotResolver))
             Debug.LogWarning("Assign an IWeaponShotResolver to WeaponAmmoAction. Firing is disabled until configured.", this);
     }
@@ -48,6 +50,7 @@ public sealed class WeaponAmmoAction : MonoBehaviour, IEquipmentAction
         }
         bool wantsFire = data.isAutomatic ? input.held : input.pressed;
         if (!wantsFire || Time.time < nextShotTime || entry.CurrentAmmo <= 0) return;
+        if (constraint != null && constraint.isActiveAndEnabled && !constraint.CanFire()) return;
         if (shotResolver == null || !shotResolver.isActiveAndEnabled ||
             !(shotResolver is IWeaponShotResolver resolver)) return;
         var rig = equipment.Rig;

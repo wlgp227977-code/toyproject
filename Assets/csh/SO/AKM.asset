@@ -96,9 +96,9 @@ MonoBehaviour:
     sightDistance: 0.35
     fallbackADSOffset: {x: -0.25, y: 0.25, z: 0}
   motionProfile:
-    swayAmount: 0.02
-    swayRotation: 2
-    swaySmooth: 8
+    swayAmount: 0.03
+    swayRotation: 3
+    swaySmooth: 10
     bobFrequency: 7
     bobAmplitude: 0.015
     breathingFrequency: 1
@@ -106,6 +106,14 @@ MonoBehaviour:
     sprintBobMultiplier: 1.8
     adsSwayMultiplier: 0.3
     adsBobMultiplier: 0.2
+    bobRotation: 1.5
+    bobSmooth: 12
+    breathingRotation: 0.25
+    adsBreathingMultiplier: 0.2
+    crouchBobMultiplier: 0.55
+    sprintPosition: {x: 0.1, y: -0.12, z: -0.08}
+    sprintRotation: {x: 25, y: -12, z: 15}
+    sprintTransitionSpeed: 7
     collisionDistance: 0.6
     collisionOffset: 0.25
     collisionSmooth: 12

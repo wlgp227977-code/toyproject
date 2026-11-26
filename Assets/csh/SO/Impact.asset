@@ -17,7 +17,7 @@ MonoBehaviour:
   fallbackDescription: Th_01.Des
   icon: {fileID: 0}
   worldPrefab: {fileID: 1498260554168779049, guid: 002d4f92855c40644b85ea7ceec13fdd, type: 3}
-  equippedPrefab: {fileID: 1498260554168779049, guid: 002d4f92855c40644b85ea7ceec13fdd, type: 3}
+  equippedPrefab: {fileID: 1498260554168779049, guid: f11326534b3640c4aad266f29bd2b752, type: 3}
   ikProfile:
     hipPose:
       position: {x: 0, y: 0, z: 0}
@@ -61,6 +61,7 @@ MonoBehaviour:
     deployedPrefab: {fileID: 0}
     distance: 3
     maxGroundAngle: 15
+    deployedLocalOffset: {x: 0, y: 0, z: 0}
     boundsCenter: {x: 0, y: 0.6, z: 0}
     boundsSize: {x: 2, y: 1.18, z: 0.5}
     surfaceMask:
