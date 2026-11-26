@@ -14,6 +14,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] MissionZone extractZone;
     [SerializeField] GameObject extractMarker;        // 탈출 위치 표시 (처음엔 숨김)
 
+    [Header("미션 시작")]
+    [SerializeField] bool startMissionOnPlay;
+
     [Header("점령")]
     [SerializeField] float captureDuration = 24f;
 
@@ -59,6 +62,9 @@ public class GameManager : MonoBehaviour
         spawner.OnAliveChanged += OnAliveChanged;
 
         SetState(MissionState.Briefing);
+
+        if (startMissionOnPlay)
+            StartMission();
     }
 
     void OnDestroy()
@@ -79,13 +85,20 @@ public class GameManager : MonoBehaviour
         spawner.SpawnInitial();               // 각 포인트에서 동시 스폰
         SetState(MissionState.Capture);
         onWaveChanged?.Invoke(0, totalWaves);
+        Debug.Log($"[GameManager] 미션 시작. 초기 좀비 {spawner.AliveCount}마리 생성.", this);
     }
 
     // 플레이어 사망 시 호출
     public void OnPlayerDied()
     {
-        if (State == MissionState.Success || State == MissionState.Failed) return;
+        if (State == MissionState.Success || State == MissionState.Failed)
+        {
+            Debug.Log($"[GameManager] 플레이어 사망 처리 건너뜀. 현재 상태 {State}.", this);
+            return;
+        }
+
         EndMission(false);
+        Debug.Log("[GameManager] 플레이어 사망. 미션 실패.", this);
     }
 
     // ===== 점령 =====
@@ -106,6 +119,12 @@ public class GameManager : MonoBehaviour
 
     void CompleteCapture()
     {
+        if (State != MissionState.Capture || captureDone)
+        {
+            Debug.Log($"[GameManager] 점령 완료 처리 건너뜀. 현재 상태 {State}.", this);
+            return;
+        }
+
         captureElapsed = captureDuration;
         captureDone = true;
         onCaptureProgress?.Invoke(1f);
@@ -113,6 +132,7 @@ public class GameManager : MonoBehaviour
         if (captureVisual != null) captureVisual.SetCaptured();   // 점령지 파란색 고정
 
         OpenExtract();                                            // 웨이브와 무관하게 탈출만 활성화
+        Debug.Log("[GameManager] 점령 완료. 탈출 구역 활성화.", this);
     }
 
     // 처음 점령지에 들어간 순간 웨이브 시작 (한 번만)
@@ -196,17 +216,26 @@ public class GameManager : MonoBehaviour
     // ===== 개발용 테스트 키 (빌드에는 포함되지 않음) =====
     void LateUpdate()
     {
-        if (Input.GetKeyDown(KeyCode.F1)) StartMission();          // 미션 시작
-        if (Input.GetKeyDown(KeyCode.F2)) spawner.KillAll();       // 좀비 전부 처치
-        if (Input.GetKeyDown(KeyCode.F3)) DebugCompleteCapture();  // 점령 즉시 완료
-        if (Input.GetKeyDown(KeyCode.F4)) OnPlayerDied();          // 실패 테스트
+        if (!startMissionOnPlay)
+        {
+            // 수동으로 미션을 시작하는 씬의 테스트 키
+            if (Input.GetKeyDown(KeyCode.F1)) StartMission();
+            if (Input.GetKeyDown(KeyCode.F2)) DebugKillAllEnemies();
+            if (Input.GetKeyDown(KeyCode.F3)) CompleteCapture();
+            if (Input.GetKeyDown(KeyCode.F4)) OnPlayerDied();
+            return;
+        }
+
+        if (Input.GetKeyDown(KeyCode.F1)) DebugKillAllEnemies();
+        if (Input.GetKeyDown(KeyCode.F2)) CompleteCapture();
+        if (Input.GetKeyDown(KeyCode.F3)) OnPlayerDied();
     }
 
-    void DebugCompleteCapture()
+    void DebugKillAllEnemies()
     {
-        if (State != MissionState.Capture || captureDone) return;
-        if (captureVisual != null) captureVisual.SetCaptured();
-        CompleteCapture();
+        int previousCount = spawner.AliveCount;
+        spawner.KillAll();
+        Debug.Log($"[GameManager] 좀비 전멸 처리. 생존 {previousCount} → {spawner.AliveCount}마리.", this);
     }
 #endif
 }
