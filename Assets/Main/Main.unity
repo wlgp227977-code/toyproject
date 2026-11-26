@@ -886,6 +886,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 6259994652798701713, guid: 8901573cf437c2f40b44b954b1eb6802, type: 3}
+      propertyPath: hitMask.m_Bits
+      value: 1271
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
