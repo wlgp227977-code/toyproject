@@ -17,7 +17,9 @@ public abstract class EquipmentData : ScriptableObject
     private string fallbackDescription;
 
     [Header("Visual")]
-    public Sprite icon;
+    [SerializeField] private Sprite icon;
+
+    public Sprite Icon => icon;
 
     [Header("Prefabs")]
     public GameObject worldPrefab;

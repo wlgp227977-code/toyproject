@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8aadd4efdc382bc4fb8cb99fc01f6362, type: 3}
+  m_Name: GunTurret
+  m_EditorClassIdentifier: Assembly-CSharp::TurretData
+  itemId: Tr_02
+  fallbackName: Tr_02.Name
+  fallbackDescription: 'Tr_02Des
+
+'
+  icon: {fileID: 21300000, guid: aaf972de1c525474393586c78f3ce1bb, type: 3}
+  worldPrefab: {fileID: 0}
+  equippedPrefab: {fileID: 2950989373581974310, guid: ea8f9d86cc797244bbd8e0415571f406, type: 3}
+  ikProfile:
+    hipPose:
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0}
+    sprintPose:
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0}
+    lowReadyPose:
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0}
+    highReadyPose:
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0}
+    rightHandWeight: 1
+    leftHandWeight: 1
+    rightElbowWeight: 1
+    leftElbowWeight: 1
+    spineWeight: 1
+    shoulderWeight: 0.5
+    blendSpeed: 12
+  animationSet:
+    idle: {fileID: 0}
+    gripPose: {fileID: 0}
+    sprint: {fileID: 0}
+    equip: {fileID: 0}
+    unequip: {fileID: 0}
+    use: {fileID: 0}
+    tacticalReload: {fileID: 0}
+    emptyReload: {fileID: 0}
+    fire: {fileID: 0}
+    inspect: {fileID: 0}
+  maxStack: 1
+  maxHealth: 100
+  damage: 10
+  fireRate: 300
+  detectionRange: 15
+  ammoCapacity: 100
+  placement:
+    previewPrefab: {fileID: 5833980652896912159, guid: a446e6ed2e8873d418678d89514fc39a, type: 3}
+    deployedPrefab: {fileID: 5833980652896912159, guid: f84e7b7407f01964688cfd6b077e2b5e, type: 3}
+    distance: 5
+    maxGroundAngle: 15
+    deployedLocalOffset: {x: 0, y: 0, z: 0}
+    boundsCenter: {x: 0, y: 0.6, z: 0}
+    boundsSize: {x: 0.8, y: 1, z: 0.8}
+    surfaceMask:
+      serializedVersion: 2
+      m_Bits: 1024
+    rayMask:
+      serializedVersion: 2
+      m_Bits: 1024
+    obstacleMask:
+      serializedVersion: 2
+      m_Bits: 63999

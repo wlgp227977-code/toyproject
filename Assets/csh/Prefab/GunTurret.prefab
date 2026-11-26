@@ -297,7 +297,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e51e2cd57466694dbf269945da08374, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorldItemPickup
-  itemData: {fileID: 0}
+  itemData: {fileID: 11400000, guid: 65993ccad5bb756448894ea7e9439041, type: 2}
   quantity: 1
   loadedAmmo: 0
   reserveAmmo: 0

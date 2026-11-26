@@ -1,43 +1,57 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Events;
 
 public class EquipmentCategoryPanel : MonoBehaviour
 {
-    [Header("왼쪽 카테고리 버튼 (List 아래)")]
     [SerializeField] Button mainWeaponButton;
     [SerializeField] Button throwableButton;
     [SerializeField] Button turretButton;
-
-    [Header("오른쪽 세부 List")]
     [SerializeField] GameObject mainWeaponList;
     [SerializeField] GameObject throwableList;
     [SerializeField] GameObject turretList;
-
-    [Header("옵션")]
-    [SerializeField] bool autoSelectFirst = true;   // 카테고리를 바꾸면 첫 번째 무기를 자동 선택
-
+    [SerializeField] bool autoSelectFirst = true;
+    [Header("Optional categories")]
+    [SerializeField] Button subWeaponButton;
+    [SerializeField] Button consumableButton;
+    [SerializeField] Button barricadeButton;
+    [SerializeField] GameObject subWeaponList;
+    [SerializeField] GameObject consumableList;
+    [SerializeField] GameObject barricadeList;
+    private Button[] buttons;
+    private GameObject[] lists;
+    private UnityAction[] listeners;
     void Awake()
     {
-        mainWeaponButton.onClick.AddListener(() => Show(mainWeaponList));
-        throwableButton.onClick.AddListener(() => Show(throwableList));
-        turretButton.onClick.AddListener(() => Show(turretList));
+        buttons = new[] { mainWeaponButton, throwableButton, turretButton, subWeaponButton, consumableButton, barricadeButton };
+        lists = new[] { mainWeaponList, throwableList, turretList, subWeaponList, consumableList, barricadeList };
+        listeners = new UnityAction[buttons.Length];
+        for (int i = 0; i < buttons.Length; i++)
+        {
+            if (buttons[i] == null || lists[i] == null) continue;
+            GameObject target = lists[i];
+            listeners[i] = () => Show(target);
+            buttons[i].onClick.AddListener(listeners[i]);
+        }
     }
-
-    void Start()
+    void Start() => Show(mainWeaponList);
+    void OnDestroy()
     {
-        Show(mainWeaponList);   // 시작할 때 기본으로 보여줄 목록
+        if (buttons == null) return;
+        for (int i = 0; i < buttons.Length; i++)
+            if (buttons[i] != null && listeners[i] != null) buttons[i].onClick.RemoveListener(listeners[i]);
     }
-
     void Show(GameObject target)
     {
-        mainWeaponList.SetActive(target == mainWeaponList);
-        throwableList.SetActive(target == throwableList);
-        turretList.SetActive(target == turretList);
-
-        if (autoSelectFirst)
+        if (target == null) return;
+        foreach (var list in lists) if (list != null) list.SetActive(list == target);
+        var loadout = FindFirstObjectByType<LoadoutUIController>();
+        if (loadout != null) loadout.SetPreview(null);
+        if (!autoSelectFirst) return;
+        foreach (var slot in target.GetComponentsInChildren<WeaponSlotButton>(false))
         {
-            var first = target.GetComponentInChildren<Button>(false);
-            if (first != null) first.onClick.Invoke();
+            var button = slot.GetComponent<Button>();
+            if (button != null && button.isActiveAndEnabled && button.interactable) { button.onClick.Invoke(); break; }
         }
     }
 }

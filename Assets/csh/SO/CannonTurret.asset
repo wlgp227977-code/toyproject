@@ -17,7 +17,7 @@ MonoBehaviour:
   fallbackDescription: 'Tr_01.Des
 
 '
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 44696e0dc88a5d74a9f7c1594c0384ea, type: 3}
   worldPrefab: {fileID: 0}
   equippedPrefab: {fileID: 2950989373581974310, guid: 04fc19003ce9e3d469017782b62a7622, type: 3}
   ikProfile:

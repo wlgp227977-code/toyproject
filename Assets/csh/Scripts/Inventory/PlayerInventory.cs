@@ -14,10 +14,23 @@ public sealed class PlayerInventory : MonoBehaviour
     [SerializeField, Range(2, 3)] private int throwableTypeCapacity = 3;
     [SerializeField] private StartingItem[] startingItems = Array.Empty<StartingItem>();
     private readonly List<InventoryEntry> items = new List<InventoryEntry>(8);
+    public int ThrowableTypeCapacity => Mathf.Clamp(throwableTypeCapacity, 2, 3);
     public IReadOnlyList<InventoryEntry> Items => items.AsReadOnly();
     public event Action OnInventoryChanged;
     private void Awake()
     {
+        var loadout = LoadoutSelection.Committed;
+        if (loadout != null)
+        {
+            if (LoadoutValidator.TryValidateForPlayer(loadout, this, GetComponent<PlayerBarricadeInventory>(), out string reason))
+            {
+                foreach (var grant in loadout.Items)
+                    if (AddItem(grant.data, grant.quantity, grant.LoadedAmmo, grant.ReserveAmmo) == null)
+                        Debug.LogError("Loadout grant failed: " + grant.data.DisplayName, this);
+                return;
+            }
+            Debug.LogError("Committed loadout invalid for this player: " + reason + ". Using Starting Items.", this);
+        }
         foreach (var item in startingItems)
         {
             bool success = item.quantity == 0

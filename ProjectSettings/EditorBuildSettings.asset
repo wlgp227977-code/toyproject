@@ -6,15 +6,13 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/CheckpointDemo/CheckpointRelay.unity
-    guid: 9dcf257aef795c40b77d2501f5a1eb59
+    path: Assets/csh/Edit Scene.unity
+    guid: e13fb856f73161d4b9582ad0dc0747c9
   - enabled: 1
-    path: Assets/Jihye/Scenes/Edit Scene.unity
-    guid: 27a13aa0501be894abbd9366f179a6da
+    path: Assets/csh/Equipment Scene.unity
+    guid: e1d534604b48045418bfc03724c050d6
   - enabled: 1
-    path: Assets/Jihye/Scenes/Equipment Scene.unity
-    guid: c0cad962f6a36784185c2d67c5c384f0
-    path: Assets/JB/JBTestScenes/CheckpointRelay 1.unity
-    guid: 46d7dde12de34134da105f5e236449f4
+    path: Assets/csh/Test.unity
+    guid: f112c07ca2252d54a8ddeffa69ba762d
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
