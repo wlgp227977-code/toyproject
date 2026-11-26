@@ -205,6 +205,7 @@ public class GameManager : MonoBehaviour
     void DebugCompleteCapture()
     {
         if (State != MissionState.Capture || captureDone) return;
+        if (captureVisual != null) captureVisual.SetCaptured();
         CompleteCapture();
     }
 #endif
