@@ -214,8 +214,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4284703587
-  m_fontColor: {r: 0.38679248, g: 0.38679248, b: 0.38679248, a: 1}
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -462,7 +462,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSlotButton
   weaponPrefab: {fileID: -927199367670048503, guid: 99fcce1f10b2ebd4a8cd31a345f6bed8, type: 3}
   displayName: AKM
-  description: "AKM\uC774\uB2E4."
+  description: "\uB192\uC740 \uB370\uBBF8\uC9C0\uC640 \uBB35\uC9C1\uD55C \uBC18\uB3D9\uC744
+    \uAC00\uC9C4 \uB3CC\uACA9\uC18C\uCD1D."
+  previewScale: 1
+  previewOffset: {x: 0, y: 0, z: 0}
 --- !u!1 &88489704
 GameObject:
   m_ObjectHideFlags: 0
@@ -595,8 +598,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 673.3333, y: -292.5}
-  m_SizeDelta: {x: 253.33333, y: 585}
+  m_AnchoredPosition: {x: 651.4583, y: -292.5}
+  m_SizeDelta: {x: 244.58333, y: 585}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &117122447
 MonoBehaviour:
@@ -932,6 +935,7 @@ GameObject:
   - component: {fileID: 185376622}
   - component: {fileID: 185376621}
   - component: {fileID: 185376619}
+  - component: {fileID: 185376625}
   m_Layer: 5
   m_Name: Turret1
   m_TagString: Untagged
@@ -1051,7 +1055,7 @@ MonoBehaviour:
     m_Top: 0
     m_Bottom: 0
   m_ChildAlignment: 3
-  m_Spacing: 15
+  m_Spacing: 5
   m_ChildForceExpandWidth: 0
   m_ChildForceExpandHeight: 0
   m_ChildControlWidth: 1
@@ -1085,9 +1089,27 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 126.666664, y: -50}
-  m_SizeDelta: {x: 253.33333, y: 100}
+  m_AnchoredPosition: {x: 122.291664, y: -50}
+  m_SizeDelta: {x: 244.58333, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &185376625
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 185376618}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f869e7e2bbefeec438183384e984df27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponSlotButton
+  weaponPrefab: {fileID: 3851967430437748047, guid: 5f9f9f2c5be23484e9872feb0e96170b, type: 3}
+  displayName: Canon Turret
+  description: "\uB290\uB9AC\uC9C0\uB9CC \uAC15\uB825\uD55C \uD3EC\uD0C4\uC73C\uB85C
+    \uBC94\uC704 \uD53C\uD574\uB97C \uC8FC\uB294 \uD130\uB81B."
+  previewScale: 1
+  previewOffset: {x: 782, y: 0, z: 343}
 --- !u!1 &203844586
 GameObject:
   m_ObjectHideFlags: 0
@@ -1280,8 +1302,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 266.94244, y: -50}
-  m_SizeDelta: {x: 196.1151, y: 100}
+  m_AnchoredPosition: {x: 195.18977, y: -50}
+  m_SizeDelta: {x: 98.78714, y: 67.51}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &222204126
 MonoBehaviour:
@@ -1330,8 +1352,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40
-  m_fontSizeBase: 40
+  m_fontSize: 30
+  m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -1504,8 +1526,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 85, y: -50}
-  m_SizeDelta: {x: 150, y: 60}
+  m_AnchoredPosition: {x: 64.70801, y: -50}
+  m_SizeDelta: {x: 109.41601, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &282645855
 MonoBehaviour:
@@ -1742,8 +1764,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 81.942444, y: -50}
-  m_SizeDelta: {x: 143.88489, y: 70}
+  m_AnchoredPosition: {x: 70.3981, y: -50}
+  m_SizeDelta: {x: 120.7962, y: 70}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &329132229
 MonoBehaviour:
@@ -1887,8 +1909,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40
-  m_fontSizeBase: 40
+  m_fontSize: 30
+  m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -2159,8 +2181,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40
-  m_fontSizeBase: 40
+  m_fontSize: 30
+  m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -2392,7 +2414,7 @@ Camera:
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 128
+    m_Bits: 256
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 8400000, guid: 4d32ef6497198984db01e638e999fd9b, type: 2}
   m_TargetDisplay: 0
@@ -2605,6 +2627,7 @@ GameObject:
   - component: {fileID: 558362419}
   - component: {fileID: 558362418}
   - component: {fileID: 558362416}
+  - component: {fileID: 558362422}
   m_Layer: 5
   m_Name: Bomb
   m_TagString: Untagged
@@ -2758,9 +2781,27 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 182.5, y: -50}
-  m_SizeDelta: {x: 365, y: 100}
+  m_AnchoredPosition: {x: 122.291664, y: -50}
+  m_SizeDelta: {x: 244.58333, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &558362422
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 558362415}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f869e7e2bbefeec438183384e984df27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponSlotButton
+  weaponPrefab: {fileID: 919132149155446097, guid: 21e8afef6092dd34caf660dcf4ab472c, type: 3}
+  displayName: Grenade
+  description: "\uB358\uC838\uC11C \uBC94\uC704 \uB0B4 \uC801\uC5D0\uAC8C \uD3ED\uBC1C
+    \uD53C\uD574\uB97C \uC8FC\uB294 \uD22C\uCC99 \uBB34\uAE30."
+  previewScale: 1
+  previewOffset: {x: 0, y: 0, z: 0}
 --- !u!1 &588273528
 GameObject:
   m_ObjectHideFlags: 0
@@ -2795,8 +2836,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 198.47197, y: -50}
-  m_SizeDelta: {x: 109.72272, y: 90.01}
+  m_AnchoredPosition: {x: 181.20164, y: -50}
+  m_SizeDelta: {x: 126.76333, y: 67.51}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &588273530
 MonoBehaviour:
@@ -2818,7 +2859,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Turret1
+  m_text: Canon Turret
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 187168deca2ff8e468454d44fccd48e4, type: 2}
   m_sharedMaterial: {fileID: 8680855706385917344, guid: 187168deca2ff8e468454d44fccd48e4, type: 2}
@@ -2845,8 +2886,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40
-  m_fontSizeBase: 40
+  m_fontSize: 30
+  m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -2933,8 +2974,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 85, y: -50}
-  m_SizeDelta: {x: 150, y: 60}
+  m_AnchoredPosition: {x: 65.4578, y: -50}
+  m_SizeDelta: {x: 110.9156, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &789802102
 MonoBehaviour:
@@ -3578,8 +3619,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 69.305305, y: -50}
-  m_SizeDelta: {x: 118.61061, y: 70}
+  m_AnchoredPosition: {x: 61.409992, y: -50}
+  m_SizeDelta: {x: 102.819984, y: 70}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &991850575
 MonoBehaviour:
@@ -3790,6 +3831,7 @@ GameObject:
   - component: {fileID: 1058862741}
   - component: {fileID: 1058862740}
   - component: {fileID: 1058862739}
+  - component: {fileID: 1058862744}
   m_Layer: 5
   m_Name: Trap2
   m_TagString: Untagged
@@ -3815,8 +3857,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 182.5, y: -290}
-  m_SizeDelta: {x: 365, y: 100}
+  m_AnchoredPosition: {x: 122.291664, y: -290}
+  m_SizeDelta: {x: 244.58333, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1058862739
 MonoBehaviour:
@@ -3946,6 +3988,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1058862737}
   m_CullTransparentMesh: 1
+--- !u!114 &1058862744
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1058862737}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f869e7e2bbefeec438183384e984df27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponSlotButton
+  weaponPrefab: {fileID: 919132149155446097, guid: 7f8bb81875cef414c859c7f5f457a58a, type: 3}
+  displayName: Spike Trap
+  description: "\uBC1F\uC740 \uC801\uC5D0\uAC8C \uC9C0\uC18D\uC801\uC778 \uAC00\uC2DC
+    \uD53C\uD574\uB97C \uC8FC\uB294 \uD568\uC815."
+  previewScale: 1
+  previewOffset: {x: 0, y: 0, z: 0}
 --- !u!1 &1090245758
 GameObject:
   m_ObjectHideFlags: 0
@@ -4202,8 +4262,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 242.8, y: -50}
-  m_SizeDelta: {x: 135.6, y: 50.01}
+  m_AnchoredPosition: {x: 189.49968, y: -50}
+  m_SizeDelta: {x: 110.16733, y: 67.51}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1244116267
 MonoBehaviour:
@@ -4225,7 +4285,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Trap2
+  m_text: Spike Trap
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 187168deca2ff8e468454d44fccd48e4, type: 2}
   m_sharedMaterial: {fileID: 8680855706385917344, guid: 187168deca2ff8e468454d44fccd48e4, type: 2}
@@ -4252,8 +4312,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40
-  m_fontSizeBase: 40
+  m_fontSize: 30
+  m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -4339,8 +4399,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 198.47197, y: -50}
-  m_SizeDelta: {x: 109.72272, y: 90.01}
+  m_AnchoredPosition: {x: 186.92468, y: -50}
+  m_SizeDelta: {x: 115.31729, y: 67.51}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1281137952
 MonoBehaviour:
@@ -4362,7 +4422,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Turret2
+  m_text: Gun Turret
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 187168deca2ff8e468454d44fccd48e4, type: 2}
   m_sharedMaterial: {fileID: 8680855706385917344, guid: 187168deca2ff8e468454d44fccd48e4, type: 2}
@@ -4389,8 +4449,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40
-  m_fontSizeBase: 40
+  m_fontSize: 30
+  m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -5037,6 +5097,7 @@ GameObject:
   - component: {fileID: 1446942272}
   - component: {fileID: 1446942271}
   - component: {fileID: 1446942269}
+  - component: {fileID: 1446942275}
   m_Layer: 5
   m_Name: Trap1
   m_TagString: Untagged
@@ -5190,9 +5251,27 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 182.5, y: -170}
-  m_SizeDelta: {x: 365, y: 100}
+  m_AnchoredPosition: {x: 122.291664, y: -170}
+  m_SizeDelta: {x: 244.58333, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1446942275
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1446942268}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f869e7e2bbefeec438183384e984df27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponSlotButton
+  weaponPrefab: {fileID: 919132149155446097, guid: c4310840bae60e1458012eb64dec96e4, type: 3}
+  displayName: Slow Trap
+  description: "\uBC1F\uC740 \uC801\uC758 \uC774\uB3D9 \uC18D\uB3C4\uB97C \uC77C\uC815
+    \uC2DC\uAC04 \uB2A6\uCD94\uB294 \uD568\uC815."
+  previewScale: 1
+  previewOffset: {x: 0, y: 0, z: 0}
 --- !u!1 &1458795105
 GameObject:
   m_ObjectHideFlags: 0
@@ -5303,6 +5382,7 @@ GameObject:
   - component: {fileID: 1464681133}
   - component: {fileID: 1464681132}
   - component: {fileID: 1464681131}
+  - component: {fileID: 1464681136}
   m_Layer: 5
   m_Name: Turret2
   m_TagString: Untagged
@@ -5328,8 +5408,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 126.666664, y: -170}
-  m_SizeDelta: {x: 253.33333, y: 100}
+  m_AnchoredPosition: {x: 122.291664, y: -170}
+  m_SizeDelta: {x: 244.58333, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1464681131
 MonoBehaviour:
@@ -5413,7 +5493,7 @@ MonoBehaviour:
     m_Top: 0
     m_Bottom: 0
   m_ChildAlignment: 3
-  m_Spacing: 15
+  m_Spacing: 5
   m_ChildForceExpandWidth: 0
   m_ChildForceExpandHeight: 0
   m_ChildControlWidth: 1
@@ -5459,6 +5539,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1464681129}
   m_CullTransparentMesh: 1
+--- !u!114 &1464681136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1464681129}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f869e7e2bbefeec438183384e984df27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponSlotButton
+  weaponPrefab: {fileID: 5833980652896912159, guid: 913506a26852ce24eae2a317f9a63da8, type: 3}
+  displayName: Gun Turret
+  description: "\uBE60\uB978 \uC5F0\uC0AC\uB85C \uB2E8\uC77C \uB300\uC0C1\uC744 \uAFB8\uC900\uD788
+    \uACF5\uACA9\uD558\uB294 \uD130\uB81B."
+  previewScale: 1
+  previewOffset: {x: 0, y: 0, z: 0}
 --- !u!1 &1576886540
 GameObject:
   m_ObjectHideFlags: 0
@@ -5992,8 +6090,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4284703587
-  m_fontColor: {r: 0.38679248, g: 0.38679248, b: 0.38679248, a: 1}
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -6403,8 +6501,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 69.305305, y: -50}
-  m_SizeDelta: {x: 118.61061, y: 70}
+  m_AnchoredPosition: {x: 67.13302, y: -50}
+  m_SizeDelta: {x: 114.26604, y: 70}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1899832676
 MonoBehaviour:
@@ -6852,7 +6950,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSlotButton
   weaponPrefab: {fileID: 3887383544064053127, guid: 5c32d55f9e04f3148a3fd42e256744a5, type: 3}
   displayName: MCX
-  description: "MCX\uC774\uB2E4."
+  description: "\uC548\uC815\uC801\uC778 \uBC18\uB3D9\uACFC \uBE60\uB978 \uC5F0\uC0AC\uAC00
+    \uAC15\uC810\uC778 \uB3CC\uACA9\uC18C\uCD1D."
+  previewScale: 1
+  previewOffset: {x: 0, y: 0, z: 0}
 --- !u!1 &1989355489
 GameObject:
   m_ObjectHideFlags: 0
@@ -7024,8 +7125,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 242.8, y: -50}
-  m_SizeDelta: {x: 135.6, y: 50.01}
+  m_AnchoredPosition: {x: 190.24947, y: -50}
+  m_SizeDelta: {x: 108.66772, y: 67.51}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2011411561
 MonoBehaviour:
@@ -7047,7 +7148,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Trap1
+  m_text: ' Slow Trap'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 187168deca2ff8e468454d44fccd48e4, type: 2}
   m_sharedMaterial: {fileID: 8680855706385917344, guid: 187168deca2ff8e468454d44fccd48e4, type: 2}
@@ -7074,8 +7175,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40
-  m_fontSizeBase: 40
+  m_fontSize: 30
+  m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -7164,8 +7265,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 567.5, y: -303.33334}
-  m_SizeDelta: {x: 365, y: 606.6667}
+  m_AnchoredPosition: {x: 386.87497, y: -292.5}
+  m_SizeDelta: {x: 244.58333, y: 585}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2041898589
 MonoBehaviour:

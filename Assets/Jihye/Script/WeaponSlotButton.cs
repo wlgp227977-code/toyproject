@@ -7,6 +7,8 @@ public class WeaponSlotButton : MonoBehaviour
     [SerializeField] GameObject weaponPrefab;
     [SerializeField] string displayName;
     [SerializeField, TextArea] string description;
+    [SerializeField] float previewScale = 1f;
+    [SerializeField] Vector3 previewOffset;
 
     void Awake()
     {
