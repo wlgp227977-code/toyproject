@@ -742,7 +742,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4711636859253156324, guid: 94d878374e964f645b56f401342979e2, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5958168326739777827, guid: 94d878374e964f645b56f401342979e2, type: 3}
+      propertyPath: startingItems.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5958168326739777827, guid: 94d878374e964f645b56f401342979e2, type: 3}
+      propertyPath: startingItems.Array.data[1].data
+      value: 
+      objectReference: {fileID: 11400000, guid: ef289c92b2259c444aff5f545aed0fbc, type: 2}
+    - target: {fileID: 5958168326739777827, guid: 94d878374e964f645b56f401342979e2, type: 3}
+      propertyPath: startingItems.Array.data[2].data
+      value: 
+      objectReference: {fileID: 11400000, guid: 64fdeb603c22f88438905060ef118c54, type: 2}
+    - target: {fileID: 5958168326739777827, guid: 94d878374e964f645b56f401342979e2, type: 3}
+      propertyPath: startingItems.Array.data[2].quantity
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5958168326739777827, guid: 94d878374e964f645b56f401342979e2, type: 3}
+      propertyPath: startingItems.Array.data[1].loadedAmmo
+      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1626,6 +1646,10 @@ PrefabInstance:
     - target: {fileID: 2447481869065518984, guid: 8c7bd7e6ce5fadc4d812f27cf1271338, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 2447481869065518984, guid: 8c7bd7e6ce5fadc4d812f27cf1271338, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8230187521933754315, guid: 8c7bd7e6ce5fadc4d812f27cf1271338, type: 3}
       propertyPath: m_LocalPosition.x
