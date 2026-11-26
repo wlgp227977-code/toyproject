@@ -186,6 +186,38 @@ Transform:
   - {fileID: 7132649953775349817}
   m_Father: {fileID: 4411909173201708674}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1688220987168456294
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 90091682471306140}
+  m_Layer: 3
+  m_Name: ReloadPosePivot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &90091682471306140
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1688220987168456294}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4288817291285214189}
+  m_Father: {fileID: 1941095701842600214}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2375553508852667777
 GameObject:
   m_ObjectHideFlags: 0
@@ -344,7 +376,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8088583585082682068}
-  m_Father: {fileID: 1941095701842600214}
+  m_Father: {fileID: 90091682471306140}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4221202657693008448
 GameObject:
@@ -375,7 +407,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4288817291285214189}
+  - {fileID: 90091682471306140}
   m_Father: {fileID: 8684421938116035219}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4711636859253156324
@@ -422,6 +454,7 @@ GameObject:
   - component: {fileID: 6684797545884858064}
   - component: {fileID: 2694966668531408964}
   - component: {fileID: 8843390639852378463}
+  - component: {fileID: 1220291957764067059}
   m_Layer: 3
   m_Name: Player 1
   m_TagString: Player
@@ -1052,6 +1085,25 @@ MonoBehaviour:
   muzzleRadius: 0.035
   maxFireRetraction: 0.15
   lastFireStatus: Ready
+--- !u!114 &1220291957764067059
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4711636859253156324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36b2a020be7d8674eb9f4f5120a1b00a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponReloadPose
+  reloadPosePivot: {fileID: 90091682471306140}
+  reloadPosition: {x: 0.06, y: 0, z: -0.08}
+  reloadRotation: {x: 25, y: -12, z: 18}
+  lowerFraction: 0.22
+  returnStart: 0.72
+  seatPosition: {x: 0, y: 0.025, z: 0.015}
+  seatRotation: {x: -4, y: 0, z: -2}
 --- !u!1 &4819129368229293124
 GameObject:
   m_ObjectHideFlags: 0
