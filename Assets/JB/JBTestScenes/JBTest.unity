@@ -263,9 +263,17 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9088298089243877560, guid: 8c7bd7e6ce5fadc4d812f27cf1271338, type: 3}
+      propertyPath: throwableKey
+      value: 103
+      objectReference: {fileID: 0}
+    - target: {fileID: 9088298089243877560, guid: 8c7bd7e6ce5fadc4d812f27cf1271338, type: 3}
       propertyPath: slowTrapPrefab
       value: 
-      objectReference: {fileID: 2643465119005805247, guid: 0031f3734875f3c41a77ac9a54488531, type: 3}
+      objectReference: {fileID: 2643465119005805247, guid: ae9952febbeff1046ab029c54c6914e6, type: 3}
+    - target: {fileID: 9088298089243877560, guid: 8c7bd7e6ce5fadc4d812f27cf1271338, type: 3}
+      propertyPath: spikeTrapPrefab
+      value: 
+      objectReference: {fileID: 5224364671548362981, guid: 330050bbaf506a44c996925aa47c83b9, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

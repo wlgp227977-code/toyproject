@@ -7,11 +7,22 @@ public class ReinforceWall : InstallableItem, IDamageable
     [SerializeField] private float width = 2f;
     [SerializeField] private float height = 2f;
     [SerializeField] private float thickness = 0.2f;
+    private Vector3 currentGravity = Physics.gravity;
 
     [Header("강화벽 체력")]
-    [SerializeField] private float maxHp = 30f;
+    [SerializeField] private int maxHp = 30;
 
     private float currentHp;
+
+    private float configuredMaxHealth;
+    public float Health => currentHp;
+    public float MaxHealth => configuredMaxHealth > 0f ? configuredMaxHealth : Mathf.Max(1, maxHp);
+
+    public void ConfigureMaxHealth(float value)
+    {
+        configuredMaxHealth = Mathf.Max(1f, value);
+        if (isActiveAndEnabled) currentHp = MaxHealth;
+    }
 
     private Transform skin;
     private BoxCollider boxCollider;
@@ -34,7 +45,7 @@ public class ReinforceWall : InstallableItem, IDamageable
 
     private void OnEnable()
     {
-        currentHp = maxHp;
+        currentHp = MaxHealth;
     }
 
     [ContextMenu("Apply Wall Size")]
@@ -57,7 +68,7 @@ public class ReinforceWall : InstallableItem, IDamageable
 
         if(skin == null || boxCollider == null || navMeshObstacle == null)
         {
-            Debug.LogWarning("ReinforceWall 컴포넌트를 확인바람");
+            Debug.LogWarning("ReinforceWall 컴포넌트를 확인해주세요.");
             return;
         }
 
@@ -75,12 +86,9 @@ public class ReinforceWall : InstallableItem, IDamageable
         navMeshObstacle.carving = true;
     }
 
-    public void OnDamage(
-        float damage,
-        Vector3 hitPoint,
-        Vector3 hitNormal)
+    public void OnDamage(float damage, Vector3 hitPoint, Vector3 hitNormal)
     {
-        if(damage <= 0f || !IsInstalled)
+        if(damage <= 0f || float.IsNaN(damage) || float.IsInfinity(damage) || !IsInstalled || currentHp <= 0f)
         {
             return;
         }

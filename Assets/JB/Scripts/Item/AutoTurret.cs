@@ -22,6 +22,16 @@ public class AutoTurret : InstallableItem
     [SerializeField] private float attackAngle = 5f;
     [SerializeField] private float lineDuration = 0.05f;
 
+    // SO owns the common combat tuning; prefab retains rotation / VFX settings.
+    public void Configure(TurretData data)
+    {
+        if (data == null) return;
+        damage = Mathf.Max(0f, data.damage);
+        detectionRadius = Mathf.Max(0f, data.detectionRange);
+        fireInterval = 60f / Mathf.Max(1f, data.fireRate);
+    }
+
+    private Quaternion initialTurretRotation;
     private Enemy target;
 
     private float scanTime;
@@ -34,6 +44,7 @@ public class AutoTurret : InstallableItem
 
     private void Awake()
     {
+        if (rotatingPart != null) initialTurretRotation = rotatingPart.localRotation;
         if(bulletLine != null)
         {
             bulletLine.positionCount = 2;
@@ -45,6 +56,7 @@ public class AutoTurret : InstallableItem
     private void OnEnable()
     {
         target = null;
+        if (rotatingPart != null) rotatingPart.localRotation = initialTurretRotation;
         scanTime = 0f;
         nextSearchTime = 0f;
         nextFireTime = 0f;

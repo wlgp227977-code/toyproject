@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9901f4e1a5795fa4cae522ce167a566c, type: 3}
+  m_Name: AKM
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  itemId: AR_01
+  fallbackName: AR_01.Name
+  fallbackDescription: AR_01.Des
+  icon: {fileID: 0}
+  worldPrefab: {fileID: 6527049331544371387, guid: 8e6e9e1d5bc4bd147bf51b62153612e9, type: 3}
+  equippedPrefab: {fileID: 6527049331544371387, guid: 8e6e9e1d5bc4bd147bf51b62153612e9, type: 3}
+  ikProfile:
+    hipPose:
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0}
+    sprintPose:
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0}
+    lowReadyPose:
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0}
+    highReadyPose:
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0}
+    rightHandWeight: 1
+    leftHandWeight: 1
+    rightElbowWeight: 1
+    leftElbowWeight: 1
+    spineWeight: 1
+    shoulderWeight: 0.5
+    blendSpeed: 12
+  animationSet:
+    idle: {fileID: 0}
+    gripPose: {fileID: 0}
+    sprint: {fileID: 0}
+    equip: {fileID: 0}
+    unequip: {fileID: 0}
+    use: {fileID: 0}
+    tacticalReload: {fileID: 0}
+    emptyReload: {fileID: 0}
+    fire: {fileID: 0}
+    inspect: {fileID: 0}
+  maxStack: 1
+  weaponSlot: 0
+  damage: 30
+  fireRate: 750
+  range: 100
+  isAutomatic: 1
+  isOneHanded: 0
+  magazineSize: 30
+  maxReserveAmmo: 120
+  reloadTime: 2.5
+  adsFOV: 30
+  adsSpeed: 10
+  recoilPosition: {x: 0, y: 0, z: 0}
+  recoilRotation: {x: 0, y: 0, z: 0}
+  recoilRecoverySpeed: 10
+  gameplayRecoil:
+    pitchPerShot: 1.4
+    yawPerShot: 0.5
+    maxPitch: 40
+    maxYaw: 20
+    recoveryDelay: 0.12
+    recoveryDegreesPerSecond: 28
+    adsMultiplier: 0.7
+  visualRecoil:
+    positionImpulse: {x: 0, y: 0, z: -10}
+    rotationImpulse: {x: -20, y: 8, z: 0}
+    cameraRotationImpulse: {x: -20, y: 5, z: 0}
+    maxPosition: 0.08
+    maxRotation: 3
+    maxCameraRotation: 1.5
+    stiffness: 130
+    damping: 18
+    adsMultiplier: 0.2
+  spread:
+    hipAngle: 1.5
+    adsAngle: 0.15
+    bloomPerShot: 0.2
+    maxBloom: 2.5
+    recoveryDelay: 0.12
+    recoveryPerSecond: 5
+    adsBloomMultiplier: 0.5
+  aimProfile:
+    logicalMuzzleOffset: {x: 0, y: 0, z: 0}
+    autoAlignSight: 1
+    sightDistance: 0.35
+    fallbackADSOffset: {x: -0.25, y: 0.25, z: 0}
+  motionProfile:
+    swayAmount: 0.03
+    swayRotation: 3
+    swaySmooth: 10
+    bobFrequency: 7
+    bobAmplitude: 0.015
+    breathingFrequency: 1
+    breathingAmplitude: 0.003
+    sprintBobMultiplier: 1.8
+    adsSwayMultiplier: 0.3
+    adsBobMultiplier: 0.2
+    bobRotation: 1.5
+    bobSmooth: 12
+    breathingRotation: 0.25
+    adsBreathingMultiplier: 0.2
+    crouchBobMultiplier: 0.55
+    sprintPosition: {x: 0.1, y: -0.12, z: -0.08}
+    sprintRotation: {x: 25, y: -12, z: 15}
+    sprintTransitionSpeed: 7
+    collisionDistance: 0.6
+    collisionOffset: 0.25
+    collisionSmooth: 12

@@ -57,6 +57,8 @@ public class PlayerLook : MonoBehaviour
         cameraTransform.localEulerAngles = cameraAngles;
     }
 
+    public void ClearLookInput() => yawInput = 0f;
+
     private void FixedUpdate()
     {
         Quaternion rotation = Quaternion.Euler(0f, yawInput, 0f);

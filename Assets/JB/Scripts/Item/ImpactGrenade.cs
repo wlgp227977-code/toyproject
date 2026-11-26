@@ -3,49 +3,57 @@ using UnityEngine;
 
 public class ImpactGrenade : MonoBehaviour
 {
+    private const float LifeTime = 5f;
+
     [Header("폭발")]
+    [SerializeField] private int damage = 30;
     [SerializeField] private float explosionRadius = 3f;
-    [SerializeField] private float damage = 20f;
     [SerializeField] private LayerMask damageLayers = Physics.AllLayers;
 
     private Rigidbody rb;
     private bool isThrown;
 
+    private readonly HashSet<IDamageable> damagedTargets = new HashSet<IDamageable>();
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
-    }
-
-    public void Throw(
-        Vector3 position,
-        Vector3 direction,
-        float speed,
-        float angle)
-    {
-        gameObject.SetActive(true);
-
-        transform.SetPositionAndRotation(
-            position,
-            Quaternion.identity
-        );
 
         rb.isKinematic = false;
         rb.useGravity = true;
+    }
+
+    public void Throw(Vector3 position, Vector3 direction, float speed, float angle)
+    {
+        CancelInvoke();
+
+        transform.position = position;
+        transform.rotation = Quaternion.identity;
+
         rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
 
         float radians = angle * Mathf.Deg2Rad;
 
-        Vector3 horizontal =
-            Vector3.ProjectOnPlane(direction, Vector3.up).normalized;
+        Vector3 horizontal = Vector3.ProjectOnPlane(direction, Vector3.up);
+
+        if(horizontal.sqrMagnitude < 0.0001f)
+        {
+            horizontal = Vector3.forward;
+        }
+
+        horizontal.Normalize();
 
         Vector3 velocity =
             horizontal * speed * Mathf.Cos(radians)
             + Vector3.up * speed * Mathf.Sin(radians);
 
         isThrown = true;
+        gameObject.SetActive(true);
 
         rb.AddForce(velocity, ForceMode.VelocityChange);
+
+        Invoke(nameof(Deactivate), LifeTime);
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -55,61 +63,51 @@ public class ImpactGrenade : MonoBehaviour
             return;
         }
 
-        Vector3 position = transform.position;
-
-        Explode(position);
+        Explode();
     }
 
-    private void Explode(Vector3 position)
+    private void Explode()
     {
+        if(!isThrown)
+        {
+            return;
+        }
+
         isThrown = false;
 
         Collider[] hits = Physics.OverlapSphere(
-            position,
+            transform.position,
             explosionRadius,
             damageLayers,
-            QueryTriggerInteraction.Ignore
+            QueryTriggerInteraction.Collide
         );
 
-        HashSet<IDamageable> damagedTargets =
-            new HashSet<IDamageable>();
+        damagedTargets.Clear();
 
         foreach(Collider hit in hits)
         {
-            IDamageable damageable =
-                hit.GetComponentInParent<IDamageable>();
+            IDamageable target = hit.GetComponentInParent<IDamageable>();
+            if(target == null || !damagedTargets.Add(target)) continue;
+            if(target is MonoBehaviour behaviour && !behaviour.isActiveAndEnabled) continue;
 
-            if(damageable == null ||
-               !damagedTargets.Add(damageable))
-            {
-                continue;
-            }
-
-            Vector3 hitPoint = hit.ClosestPoint(position);
-
-            Vector3 hitNormal = hitPoint - position;
-
-            if(hitNormal.sqrMagnitude < 0.001f)
-            {
-                hitNormal = Vector3.up;
-            }
-            else
-            {
-                hitNormal.Normalize();
-            }
-
-            damageable.OnDamage(
-                damage,
-                hitPoint,
-                hitNormal
-            );
+            Vector3 point = hit.ClosestPoint(transform.position);
+            Vector3 normal = (transform.position - point).normalized;
+            // OverlapSphere has no contact normal; approximate the outward-facing normal.
+            if(normal.sqrMagnitude < 0.001f) normal = Vector3.up;
+            target.OnDamage(damage, point, normal);
         }
+
+        damagedTargets.Clear();
+        Debug.Log("충격 수류탄 폭발");
 
         Deactivate();
     }
 
     private void Deactivate()
     {
+        CancelInvoke();
+        isThrown = false;
+
         rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
 
@@ -118,11 +116,6 @@ public class ImpactGrenade : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
-        Gizmos.color = Color.red;
-
-        Gizmos.DrawWireSphere(
-            transform.position,
-            explosionRadius
-        );
+        Gizmos.DrawWireSphere(transform.position, explosionRadius);
     }
 }
