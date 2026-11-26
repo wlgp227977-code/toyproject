@@ -15,9 +15,9 @@ MonoBehaviour:
   itemId: Consum_01
   fallbackName: Consum_01.Name
   fallbackDescription: Consum_01.Des
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 738bb880502da3d48b8392d1dd760880, type: 3}
   worldPrefab: {fileID: 8671951703773491409, guid: 60b01762173ba544ca241e56db90ba1c, type: 3}
-  equippedPrefab: {fileID: 8671951703773491409, guid: 60b01762173ba544ca241e56db90ba1c, type: 3}
+  equippedPrefab: {fileID: 8671951703773491409, guid: cef4cf72ed6ee1a4faee415b9d89b109, type: 3}
   ikProfile:
     hipPose:
       position: {x: 0, y: 0, z: 0}

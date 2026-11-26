@@ -15,7 +15,7 @@ MonoBehaviour:
   itemId: AR_01
   fallbackName: AR_01.Name
   fallbackDescription: AR_01.Des
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 8163b719f91b25643a83cce19a345ead, type: 3}
   worldPrefab: {fileID: 6527049331544371387, guid: 8e6e9e1d5bc4bd147bf51b62153612e9, type: 3}
   equippedPrefab: {fileID: 6527049331544371387, guid: 8e6e9e1d5bc4bd147bf51b62153612e9, type: 3}
   ikProfile:
@@ -51,13 +51,13 @@ MonoBehaviour:
     inspect: {fileID: 0}
   maxStack: 1
   weaponSlot: 0
-  damage: 30
-  fireRate: 750
+  damage: 25
+  fireRate: 500
   range: 100
   isAutomatic: 1
   isOneHanded: 0
   magazineSize: 30
-  maxReserveAmmo: 120
+  maxReserveAmmo: 90
   reloadTime: 2.5
   adsFOV: 30
   adsSpeed: 10
