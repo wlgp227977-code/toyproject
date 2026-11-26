@@ -134,7 +134,7 @@ MonoBehaviour:
   target: {fileID: 0}
   enemyData: {fileID: 11400000, guid: 80e26433588d9fe498797c3a74f5419d, type: 2}
   traceDistance: 45
-  attackDistance: 1
+  attackDistance: 2
   damage: 10
   attackInterval: 1
   enemyCollider: {fileID: 7493490391201956537}
@@ -159,7 +159,7 @@ NavMeshAgent:
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
-  m_StoppingDistance: 0
+  m_StoppingDistance: 1.5
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1

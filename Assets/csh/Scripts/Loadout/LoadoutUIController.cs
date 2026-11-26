@@ -50,9 +50,9 @@ public sealed class LoadoutUIController : MonoBehaviour
         if (selectionText == null) return;
         var sb = new StringBuilder();
         foreach (var grant in selection.Items)
-            if (grant.data != null) sb.AppendLine(grant.data.Slot + ": " + grant.data.DisplayName + " x" + grant.quantity);
+            if (grant.data != null) sb.AppendLine(grant.data.Slot + ": " + grant.data.DisplayName + grant.quantity);
         if (selection.Barricade != null && selection.BarricadeCount > 0)
-            sb.AppendLine("B: " + selection.Barricade.DisplayName + " x" + selection.BarricadeCount);
+            sb.AppendLine("B: " + selection.Barricade.DisplayName + selection.BarricadeCount);
         selectionText.text = sb.ToString();
     }
 }
