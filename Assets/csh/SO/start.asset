@@ -12,6 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78fcd4e9d6e234148a3bb9285445c46f, type: 3}
   m_Name: start
   m_EditorClassIdentifier: Assembly-CSharp::LoadoutProfile
-  items: []
+  items:
+  - data: {fileID: 11400000, guid: 4f65c5c40fad824498e7d8c1dc99ac9e, type: 2}
+    quantity: 1
+    loadedAmmo: 15
+    reserveAmmo: 60
+  - data: {fileID: 11400000, guid: dc1c32061fd8fe24386b9c0432380cee, type: 2}
+    quantity: 2
+    loadedAmmo: 0
+    reserveAmmo: 0
+  - data: {fileID: 11400000, guid: cea4f6d16b307b2498dce9e8bd987024, type: 2}
+    quantity: 2
+    loadedAmmo: 0
+    reserveAmmo: 0
   barricade: {fileID: 11400000, guid: 9655e15397187824aaf9ec69d424218a, type: 2}
   barricadeCount: 2

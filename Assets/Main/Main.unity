@@ -119,6 +119,28 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!114 &2879082 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2353520772734323519, guid: 8901573cf437c2f40b44b954b1eb6802, type: 3}
+  m_PrefabInstance: {fileID: 772142133}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ecee8a501ac260468183ba14c90c7b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerBarricadeInventory
+--- !u!114 &2879083 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5958168326739777827, guid: 8901573cf437c2f40b44b954b1eb6802, type: 3}
+  m_PrefabInstance: {fileID: 772142133}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 992548730e830584d838f986a542e86c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
 --- !u!1 &42320423
 GameObject:
   m_ObjectHideFlags: 0
@@ -363,6 +385,50 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!114 &149294475 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 535052762832198950, guid: 8901573cf437c2f40b44b954b1eb6802, type: 3}
+  m_PrefabInstance: {fileID: 772142133}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a60d2bf850b4d64093295af6256c919, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponAmmoAction
+--- !u!114 &149294476 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 469454527017620360, guid: 8901573cf437c2f40b44b954b1eb6802, type: 3}
+  m_PrefabInstance: {fileID: 772142133}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1f41d803a0d1d942997774a3bd8fb01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponSpread
+--- !u!114 &149294477 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6705618939009023067, guid: 8901573cf437c2f40b44b954b1eb6802, type: 3}
+  m_PrefabInstance: {fileID: 772142133}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c142f6d92b86e8c4bab18daa0570e69a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponADS
+--- !u!114 &149294478 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8843390639852378463, guid: 8901573cf437c2f40b44b954b1eb6802, type: 3}
+  m_PrefabInstance: {fileID: 772142133}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8278fc1b3cc3ec4d98d45e58019017f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponActionConstraint
 --- !u!114 &176590430
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1667,6 +1733,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1844126430282898781, guid: 355bc4c5262add7418c6cf03a668aed5, type: 3}
+      propertyPath: health
+      value: 
+      objectReference: {fileID: 772142136}
+    - target: {fileID: 1844126430282898781, guid: 355bc4c5262add7418c6cf03a668aed5, type: 3}
       propertyPath: equipment
       value: 
       objectReference: {fileID: 772142135}
@@ -1674,6 +1744,10 @@ PrefabInstance:
       propertyPath: placement
       value: 
       objectReference: {fileID: 772142138}
+    - target: {fileID: 1844126430282898781, guid: 355bc4c5262add7418c6cf03a668aed5, type: 3}
+      propertyPath: quickSlot
+      value: 
+      objectReference: {fileID: 2093303255}
     - target: {fileID: 1925562831982121170, guid: 355bc4c5262add7418c6cf03a668aed5, type: 3}
       propertyPath: health
       value: 
@@ -2071,6 +2145,18 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3816787377701372179, guid: 355bc4c5262add7418c6cf03a668aed5, type: 3}
+      propertyPath: equipment
+      value: 
+      objectReference: {fileID: 772142135}
+    - target: {fileID: 3816787377701372179, guid: 355bc4c5262add7418c6cf03a668aed5, type: 3}
+      propertyPath: inventory
+      value: 
+      objectReference: {fileID: 2879083}
+    - target: {fileID: 3816787377701372179, guid: 355bc4c5262add7418c6cf03a668aed5, type: 3}
+      propertyPath: barricades
+      value: 
+      objectReference: {fileID: 2879082}
+    - target: {fileID: 3816787377701372179, guid: 355bc4c5262add7418c6cf03a668aed5, type: 3}
       propertyPath: playerRoot
       value: 
       objectReference: {fileID: 772142134}
@@ -2367,9 +2453,41 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6369253184697993959, guid: 355bc4c5262add7418c6cf03a668aed5, type: 3}
+      propertyPath: ads
+      value: 
+      objectReference: {fileID: 149294477}
+    - target: {fileID: 6369253184697993959, guid: 355bc4c5262add7418c6cf03a668aed5, type: 3}
+      propertyPath: ammo
+      value: 
+      objectReference: {fileID: 149294475}
+    - target: {fileID: 6369253184697993959, guid: 355bc4c5262add7418c6cf03a668aed5, type: 3}
+      propertyPath: health
+      value: 
+      objectReference: {fileID: 772142136}
+    - target: {fileID: 6369253184697993959, guid: 355bc4c5262add7418c6cf03a668aed5, type: 3}
+      propertyPath: spread
+      value: 
+      objectReference: {fileID: 149294476}
+    - target: {fileID: 6369253184697993959, guid: 355bc4c5262add7418c6cf03a668aed5, type: 3}
+      propertyPath: equipment
+      value: 
+      objectReference: {fileID: 772142135}
+    - target: {fileID: 6369253184697993959, guid: 355bc4c5262add7418c6cf03a668aed5, type: 3}
+      propertyPath: quickSlot
+      value: 
+      objectReference: {fileID: 2093303255}
+    - target: {fileID: 6369253184697993959, guid: 355bc4c5262add7418c6cf03a668aed5, type: 3}
+      propertyPath: constraint
+      value: 
+      objectReference: {fileID: 149294478}
+    - target: {fileID: 6369253184697993959, guid: 355bc4c5262add7418c6cf03a668aed5, type: 3}
       propertyPath: playerRoot
       value: 
       objectReference: {fileID: 772142134}
+    - target: {fileID: 6369253184697993959, guid: 355bc4c5262add7418c6cf03a668aed5, type: 3}
+      propertyPath: gameplayCamera
+      value: 
+      objectReference: {fileID: 1685532897}
     - target: {fileID: 6509070436185753586, guid: 355bc4c5262add7418c6cf03a668aed5, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -2462,6 +2580,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6974096247232003393, guid: 355bc4c5262add7418c6cf03a668aed5, type: 3}
+      propertyPath: health
+      value: 
+      objectReference: {fileID: 772142136}
     - target: {fileID: 6974096247232003393, guid: 355bc4c5262add7418c6cf03a668aed5, type: 3}
       propertyPath: interactor
       value: 
@@ -3109,6 +3231,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestructibleWall
   maxHealth: 20
+--- !u!20 &1685532897 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 3441555136259662882, guid: 8901573cf437c2f40b44b954b1eb6802, type: 3}
+  m_PrefabInstance: {fileID: 772142133}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1727418457
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3454,6 +3581,17 @@ NavMeshObstacle:
   m_CarveOnlyStationary: 0
   m_Center: {x: 0, y: 2.1, z: 0}
   m_TimeToStationary: 0.5
+--- !u!114 &2093303255 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8044703318278042931, guid: 8901573cf437c2f40b44b954b1eb6802, type: 3}
+  m_PrefabInstance: {fileID: 772142133}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 153b3fb512e8f964b8f40baa52f4673a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerQuickSlot
 --- !u!114 &2144039436
 MonoBehaviour:
   m_ObjectHideFlags: 0
