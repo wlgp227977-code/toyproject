@@ -263,6 +263,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9088298089243877560, guid: 8c7bd7e6ce5fadc4d812f27cf1271338, type: 3}
+      propertyPath: throwableKey
+      value: 103
+      objectReference: {fileID: 0}
+    - target: {fileID: 9088298089243877560, guid: 8c7bd7e6ce5fadc4d812f27cf1271338, type: 3}
       propertyPath: slowTrapPrefab
       value: 
       objectReference: {fileID: 2643465119005805247, guid: ae9952febbeff1046ab029c54c6914e6, type: 3}

@@ -193,10 +193,10 @@ MonoBehaviour:
   deployedTrapSkin: {fileID: 2871658828470816237}
   groundLayers:
     serializedVersion: 2
-    m_Bits: 1
+    m_Bits: 1024
   obstacleLayers:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 129535
   enemyLayers:
     serializedVersion: 2
     m_Bits: 128
