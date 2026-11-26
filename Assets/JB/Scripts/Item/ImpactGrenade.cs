@@ -87,17 +87,48 @@ public class ImpactGrenade : MonoBehaviour
         foreach(Collider hit in hits)
         {
             IDamageable target = hit.GetComponentInParent<IDamageable>();
-            if(target == null || !damagedTargets.Add(target)) continue;
-            if(target is MonoBehaviour behaviour && !behaviour.isActiveAndEnabled) continue;
+
+            if(target == null)
+            {
+                continue;
+            }
+
+            if(target is MonoBehaviour behaviour && !behaviour.isActiveAndEnabled)
+            {
+                continue;
+            }
+
+            if(!damagedTargets.Add(target))
+            {
+                continue;
+            }
 
             Vector3 point = hit.ClosestPoint(transform.position);
-            Vector3 normal = (transform.position - point).normalized;
-            // OverlapSphere has no contact normal; approximate the outward-facing normal.
-            if(normal.sqrMagnitude < 0.001f) normal = Vector3.up;
-            target.OnDamage(damage, point, normal);
+            Vector3 normal = transform.position - point;
+
+            if(normal.sqrMagnitude < 0.001f)
+            {
+                normal = Vector3.up;
+            }
+            else
+            {
+                normal.Normalize();
+            }
+
+            // 파괴 가능한 벽은 충격 수류탄 전용 피해 처리
+            if(target is DestructibleWall wall)
+            {
+                wall.OnGrenadeDamage(damage, point, normal);
+            }
+            else
+            {
+                // 적과 기존 설치물은 공통 피해 처리
+                target.OnDamage(damage, point, normal);
+            }
         }
 
         damagedTargets.Clear();
+
         Debug.Log("충격 수류탄 폭발");
 
         Deactivate();

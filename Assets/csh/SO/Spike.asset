@@ -15,7 +15,7 @@ MonoBehaviour:
   itemId: Th_03
   fallbackName: Th_03.Name
   fallbackDescription: Th_03.Des
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 7d6b8b5abbf020d45938196b09b3b2c1, type: 3}
   worldPrefab: {fileID: 1498260554168779049, guid: 791a52f19af78e04a87b27f4b6822490, type: 3}
   equippedPrefab: {fileID: 1498260554168779049, guid: b197e558576661a40aab8a489612b1c0, type: 3}
   ikProfile:

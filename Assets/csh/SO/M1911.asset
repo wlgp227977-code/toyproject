@@ -15,7 +15,7 @@ MonoBehaviour:
   itemId: Pistol_01
   fallbackName: Pistol_01.Name
   fallbackDescription: Pistol_01.Des
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: fbe6b860d12b86245be3d7f6ab616470, type: 3}
   worldPrefab: {fileID: 3552136391945100611, guid: 102dc933ecd95af4db993c2dc39a3499, type: 3}
   equippedPrefab: {fileID: 3552136391945100611, guid: 102dc933ecd95af4db993c2dc39a3499, type: 3}
   ikProfile:
@@ -51,7 +51,7 @@ MonoBehaviour:
     inspect: {fileID: 0}
   maxStack: 1
   weaponSlot: 1
-  damage: 15
+  damage: 10
   fireRate: 900
   range: 50
   isAutomatic: 0
@@ -106,6 +106,14 @@ MonoBehaviour:
     sprintBobMultiplier: 1.8
     adsSwayMultiplier: 0.3
     adsBobMultiplier: 0.2
+    bobRotation: 1.5
+    bobSmooth: 12
+    breathingRotation: 0.25
+    adsBreathingMultiplier: 0.2
+    crouchBobMultiplier: 0.55
+    sprintPosition: {x: 0.1, y: -0.12, z: -0.08}
+    sprintRotation: {x: 25, y: -12, z: 15}
+    sprintTransitionSpeed: 7
     collisionDistance: 0.6
     collisionOffset: 0.25
     collisionSmooth: 12

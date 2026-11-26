@@ -15,7 +15,7 @@ MonoBehaviour:
   itemId: 
   fallbackName: 
   fallbackDescription: 
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 0f1885a4d25236b45b86d737f57c1d82, type: 3}
   worldPrefab: {fileID: 0}
   equippedPrefab: {fileID: 8908566446722732234, guid: 62b61bdb5491add4198832067a44b333, type: 3}
   ikProfile:

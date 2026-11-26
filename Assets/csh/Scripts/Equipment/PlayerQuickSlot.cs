@@ -13,6 +13,9 @@ public sealed class PlayerQuickSlot : MonoBehaviour
     private readonly InventoryEntry[] remembered = new InventoryEntry[5];
     private InventoryEntry lastWeapon;
     private bool inputEnabled = true;
+    // A press that selected/used one item must never fire a newly equipped weapon.
+    private bool blockFireUntilRelease;
+    public bool FireBlockedUntilRelease => blockFireUntilRelease;
     public bool IsInputEnabled => inputEnabled && isActiveAndEnabled && Time.timeScale > 0f;
     private void Awake()
     {
@@ -20,11 +23,39 @@ public sealed class PlayerQuickSlot : MonoBehaviour
         equipment = GetComponent<PlayerEquipment>(); actions = GetComponent<PlayerEquipmentActions>();
     }
     private void Start() => RestoreWeapon();
-    public void SetInputEnabled(bool value) { inputEnabled = value; if (!value && actions != null) actions.Cancel(); }
-    private void OnDisable() { if (actions != null) actions.Cancel(); }
+    private void OnEnable()
+    {
+        equipment.Changed += OnEquipmentChanged;
+        blockFireUntilRelease = Input.GetMouseButton(0);
+    }
+    private void OnEquipmentChanged()
+    {
+        if (Input.GetMouseButton(0)) blockFireUntilRelease = true;
+    }
+    public void SetInputEnabled(bool value)
+    {
+        inputEnabled = value;
+        if (!value)
+        {
+            if (Input.GetMouseButton(0)) blockFireUntilRelease = true;
+            if (actions != null) actions.Cancel();
+        }
+    }
+    private void OnDisable()
+    {
+        if (equipment != null) equipment.Changed -= OnEquipmentChanged;
+        if (actions != null) actions.Cancel();
+    }
     private void Update()
     {
-        if (!inputEnabled || Time.timeScale <= 0) { actions.Cancel(); return; }
+        bool mouseHeld = Input.GetMouseButton(0);
+        if (!mouseHeld) blockFireUntilRelease = false;
+        if (!inputEnabled || Time.timeScale <= 0)
+        {
+            if (mouseHeld) blockFireUntilRelease = true;
+            actions.Cancel();
+            return;
+        }
         if (equipment.Current == null || equipment.Current.Count <= 0) RestoreWeapon();
         bool switched = false;
         for (int i = 0; i < 5; i++)
@@ -37,7 +68,14 @@ public sealed class PlayerQuickSlot : MonoBehaviour
         }
         if (Input.GetMouseButtonDown(1) && equipment.CurrentData is IPlaceableData placeable && placeable.Placement != null)
         { RestoreWeapon(); switched = true; }
-        actions.Tick(new EquipmentInput { pressed = !switched && Input.GetMouseButtonDown(0), held = !switched && Input.GetMouseButton(0), reload = !switched && Input.GetKeyDown(KeyCode.R), scroll = Input.mouseScrollDelta.y });
+        bool allowFireInput = !switched && !blockFireUntilRelease;
+        actions.Tick(new EquipmentInput
+        {
+            pressed = allowFireInput && Input.GetMouseButtonDown(0),
+            held = allowFireInput && mouseHeld,
+            reload = !switched && Input.GetKeyDown(KeyCode.R),
+            scroll = Input.mouseScrollDelta.y
+        });
         if (equipment.Current != null && equipment.Current.Count <= 0) RestoreWeapon();
     }
     public void SelectSlot(ItemSlot slot)
