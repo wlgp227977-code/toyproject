@@ -10,6 +10,7 @@ public sealed class PlayerQuickSlot : MonoBehaviour
     private PlayerBarricadeInventory barricades;
     private PlayerEquipment equipment;
     private PlayerEquipmentActions actions;
+    private EquipmentRaisePose raisePose;
     private readonly InventoryEntry[] remembered = new InventoryEntry[5];
     private InventoryEntry lastWeapon;
     private bool inputEnabled = true;
@@ -21,6 +22,7 @@ public sealed class PlayerQuickSlot : MonoBehaviour
     {
         inventory = GetComponent<PlayerInventory>(); barricades = GetComponent<PlayerBarricadeInventory>();
         equipment = GetComponent<PlayerEquipment>(); actions = GetComponent<PlayerEquipmentActions>();
+        raisePose = GetComponent<EquipmentRaisePose>();
     }
     private void Start() => RestoreWeapon();
     private void OnEnable()
@@ -68,12 +70,13 @@ public sealed class PlayerQuickSlot : MonoBehaviour
         }
         if (Input.GetMouseButtonDown(1) && equipment.CurrentData is IPlaceableData placeable && placeable.Placement != null)
         { RestoreWeapon(); switched = true; }
-        bool allowFireInput = !switched && !blockFireUntilRelease;
+        bool ready = raisePose == null || !raisePose.BlocksActions;
+        bool allowFireInput = ready && !switched && !blockFireUntilRelease;
         actions.Tick(new EquipmentInput
         {
             pressed = allowFireInput && Input.GetMouseButtonDown(0),
             held = allowFireInput && mouseHeld,
-            reload = !switched && Input.GetKeyDown(KeyCode.R),
+            reload = ready && !switched && Input.GetKeyDown(KeyCode.R),
             scroll = Input.mouseScrollDelta.y
         });
         if (equipment.Current != null && equipment.Current.Count <= 0) RestoreWeapon();

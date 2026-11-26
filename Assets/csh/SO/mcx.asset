@@ -111,9 +111,9 @@ MonoBehaviour:
     breathingRotation: 0.25
     adsBreathingMultiplier: 0.2
     crouchBobMultiplier: 0.55
-    sprintPosition: {x: 0.1, y: -0.12, z: -0.08}
-    sprintRotation: {x: 25, y: -12, z: 15}
-    sprintTransitionSpeed: 7
+    sprintPosition: {x: 0, y: 0, z: 0.15}
+    sprintRotation: {x: 50, y: -70, z: 30}
+    sprintTransitionSpeed: 3
     collisionDistance: 0.6
     collisionOffset: 0.25
     collisionSmooth: 12

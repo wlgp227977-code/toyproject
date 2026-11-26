@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 [DisallowMultipleComponent]
@@ -17,6 +18,9 @@ public sealed class WeaponWallRetract : MonoBehaviour
     [SerializeField, Min(0f)] private float maxRetraction = 0.55f;
     [SerializeField, Min(0.01f)] private float retractSpeed = 4f;
     [SerializeField, Min(0.01f)] private float returnSpeed = 2f;
+
+    [Header("ADS obstruction")]
+    [SerializeField, Min(0f)] private float adsRetractionThreshold = .005f;
 
     [Header("Temporary test fallback (metres from aim plane)")]
     [SerializeField] private bool allowMuzzleFallback = true;
@@ -43,6 +47,19 @@ public sealed class WeaponWallRetract : MonoBehaviour
     private bool hasProbe;
 
     public float Retraction => currentRetraction;
+    public float TargetRetraction => targetRetraction;
+    public bool BlocksADS => isActiveAndEnabled &&
+        Mathf.Max(currentRetraction, targetRetraction) > Mathf.Max(0f, adsRetractionThreshold);
+    public event Action ADSObstructed;
+    private bool wasBlockingADS;
+
+    private void PublishADSObstruction()
+    {
+        bool blocked = BlocksADS;
+        bool newlyBlocked = blocked && !wasBlockingADS;
+        wasBlockingADS = blocked;
+        if (newlyBlocked) ADSObstructed?.Invoke();
+    }
     // Compatible with the previously delivered ADS integration.
     public Vector3 WorldOffset => boundPivot != null && boundPivot.parent != null
         ? boundPivot.parent.TransformVector(boundPivot.localPosition - restPosition)
@@ -155,6 +172,7 @@ public sealed class WeaponWallRetract : MonoBehaviour
         status = required > cap ? "Retraction limit reached" :
             obstacleDistance >= 0f ? "Wall detected" : "No wall in probe range";
         if (usingFallback) status += " | Fallback: " + fallbackReason;
+        PublishADSObstruction();
     }
 
     private void Fail(string reason)
@@ -167,6 +185,7 @@ public sealed class WeaponWallRetract : MonoBehaviour
     {
         currentRetraction = targetRetraction = 0f;
         if (boundPivot != null) boundPivot.localPosition = restPosition;
+        wasBlockingADS = false;
     }
 
     private void OnDisable()

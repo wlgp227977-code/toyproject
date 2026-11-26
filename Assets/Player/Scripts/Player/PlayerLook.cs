@@ -42,14 +42,15 @@ public class PlayerLook : MonoBehaviour
 
     public void SetLookInput(float mouseX, float mouseY)
     {
-        yawInput += mouseX * mouseSensitivity;
+        float effectiveSensitivity = mouseSensitivity * GameSettings.SensitivityMultiplier;
+        yawInput += mouseX * effectiveSensitivity;
 
         if(cameraTransform == null)
         {
             return;
         }
 
-        pitch -= mouseY * mouseSensitivity;
+        pitch -= mouseY * effectiveSensitivity;
         pitch = Mathf.Clamp(pitch, -MaxPitch, MaxPitch);
 
         Vector3 cameraAngles = cameraTransform.localEulerAngles;

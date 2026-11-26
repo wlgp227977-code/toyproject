@@ -2,7 +2,7 @@ using UnityEngine;
 
 // Runtime association between a world object and the inventory item that created it.
 [DisallowMultipleComponent]
-public sealed class InstallableRecovery : MonoBehaviour, IInteractable
+public sealed class InstallableRecovery : MonoBehaviour, IInteractable, IInteractionBlockReason
 {
     private InstallableItem item;
     private EquipmentData data;
@@ -22,11 +22,14 @@ public sealed class InstallableRecovery : MonoBehaviour, IInteractable
         recovery.recovering = false;
     }
 
+    private bool IsEligible(PlayerInteractor interactor) =>
+        interactor != null && isActiveAndEnabled && !recovering && item != null &&
+        item.isActiveAndEnabled && item.CanRetrieve && data != null && owner != null &&
+        interactor.transform.IsChildOf(owner);
+
     public bool CanInteract(PlayerInteractor interactor)
     {
-        if (interactor == null || !isActiveAndEnabled || recovering || item == null ||
-            !item.isActiveAndEnabled || !item.CanRetrieve || data == null || owner == null ||
-            !interactor.transform.IsChildOf(owner)) return false;
+        if (!IsEligible(interactor)) return false;
         if (data is BarricadeData wall)
         {
             var inventory = owner.GetComponent<PlayerBarricadeInventory>();
@@ -38,6 +41,24 @@ public sealed class InstallableRecovery : MonoBehaviour, IInteractable
             return inventory != null && inventory.CanAddItem(entry);
         }
         return false;
+    }
+
+    public string GetBlockReason(PlayerInteractor interactor)
+    {
+        if (!IsEligible(interactor)) return string.Empty;
+        if (data is BarricadeData wall)
+        {
+            var inventory = owner.GetComponent<PlayerBarricadeInventory>();
+            if (inventory == null) return string.Empty;
+            if (inventory.Data != wall) return "해당 방벽을 보관할 수 없습니다";
+            return inventory.CanAdd(wall) ? string.Empty : "방벽 보유 한도를 초과합니다";
+        }
+        if (data is ItemData entry && !(entry is WeaponData))
+        {
+            var inventory = owner.GetComponent<PlayerInventory>();
+            if (inventory != null && !inventory.CanAddItem(entry)) return "인벤토리 공간이 부족합니다";
+        }
+        return string.Empty;
     }
 
     public void Interact(PlayerInteractor interactor)
