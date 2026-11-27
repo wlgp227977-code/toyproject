@@ -1841,6 +1841,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 5079118139878909801, guid: 8901573cf437c2f40b44b954b1eb6802, type: 3}
+      propertyPath: obstructionMask.m_Bits
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3926,7 +3930,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3376262828409631368, guid: 355bc4c5262add7418c6cf03a668aed5, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 291.18
+      value: 318.8
       objectReference: {fileID: 0}
     - target: {fileID: 3376262828409631368, guid: 355bc4c5262add7418c6cf03a668aed5, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -5282,9 +5286,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   enemyPrefab:
-  - {fileID: 6246583427083577388, guid: 35d0421026f829a4f880c0a4038efc9b, type: 3}
-  - {fileID: 8068861262378401093, guid: a306ea7e45879ec43ba73f5b92248c4d, type: 3}
-  - {fileID: 5729207569188945422, guid: bea824897a23af24c8f5d13af2e6bdc7, type: 3}
+  - {fileID: 6246583427083577388, guid: bcb086b8243395d4d81d7bc5f43e91e4, type: 3}
+  - {fileID: 6246583427083577388, guid: 64598ea5629da5e43bad993a6d17530a, type: 3}
+  - {fileID: 6246583427083577388, guid: eb815306e25d68b4c8f3d6c97fca61cd, type: 3}
   enemyData:
   - {fileID: 11400000, guid: 5af539b1ee6306241966da6702aba8f0, type: 2}
   - {fileID: 11400000, guid: a4f49128b3011594fbf61505760ae71f, type: 2}

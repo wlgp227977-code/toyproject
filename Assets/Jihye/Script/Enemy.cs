@@ -32,6 +32,8 @@ public class Enemy : MonoBehaviour, IDamageable, IVisibleTarget, ISlowable
     public AudioClip hitClip;
     public AudioClip deathClip;
 
+    [SerializeField]
+    private EnemyAnimationDriver animationDriver;
     private NavMeshAgent agent;
     private Animator enemyAnimator;
     private AudioSource enemyAudioSource;
@@ -94,7 +96,11 @@ public class Enemy : MonoBehaviour, IDamageable, IVisibleTarget, ISlowable
         enemyAnimator = GetComponent<Animator>();
         enemyAudioSource = GetComponent<AudioSource>();
         visionSensor = GetComponent<VisionSensor>();
-
+        if (animationDriver == null)
+        {
+            animationDriver =
+                GetComponent<EnemyAnimationDriver>();
+        }
         Setup(enemyData);
     }
 
@@ -192,6 +198,7 @@ public class Enemy : MonoBehaviour, IDamageable, IVisibleTarget, ISlowable
 
             if (damageable != null)
             {
+                animationDriver?.PlayAttack();
                 Vector3 hitNormal =
                     (transform.position - target.position).normalized;
 
